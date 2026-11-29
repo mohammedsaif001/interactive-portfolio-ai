@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle, Send, Sparkles, User, X } from "lucide-react";
+import { MessageCircle, RotateCcw, Send, Sparkles, User, X } from "lucide-react";
 import { profile } from "@/constants";
 import { DoodleAvatar } from "@/components/ui/DoodleAvatar";
-import { mockReply } from "@/lib/mockAgent";
-import { chatGreeting, chatStatus, suggestedPrompts } from "@/constants/chat";
+import { useChat, type ChatNotice } from "@/components/chat/useChat";
+import { MAX_MESSAGE_CHARS } from "@/lib/assistant/config";
+import { chatGreeting, chatInterrupted, chatNetworkError, chatStatus, chatTooLong, chatUnavailable, suggestedPrompts } from "@/constants/chat";
 
-type Msg = { role: "user" | "bot"; text: string; time: string };
-
-const now = () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+type Role = "user" | "assistant";
 
 /** Small round avatar beside each message: the sketch for the assistant, a person glyph for the visitor. */
-function ChatAvatar({ role }: { role: Msg["role"] }) {
+function ChatAvatar({ role }: { role: Role }) {
   if (role === "user") {
     return (
       <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-sky shadow-[2px_2px_0_var(--shadow)]">
@@ -37,7 +36,7 @@ function ChatAvatar({ role }: { role: Msg["role"] }) {
 function TypingBubble() {
   return (
     <div className="flex items-end gap-2" role="status" aria-label="Assistant is typing">
-      <ChatAvatar role="bot" />
+      <ChatAvatar role="assistant" />
       <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border-2 border-ink bg-card px-4 py-3">
         {[0, 1, 2].map((i) => (
           <motion.span
@@ -52,22 +51,63 @@ function TypingBubble() {
   );
 }
 
+/** What went wrong with the last message, with a way to carry on. */
+function Notice({ notice, onRetry }: { notice: ChatNotice; onRetry: () => void }) {
+  const text =
+    notice.type === "unavailable" ? chatUnavailable[notice.reason]
+    : notice.type === "too_long" ? chatTooLong(notice.length, MAX_MESSAGE_CHARS)
+    : notice.type === "interrupted" ? chatInterrupted
+    : chatNetworkError;
+  // Asking again cannot help with a usage limit, a blocked region, paused replies or a long message.
+  const canRetry = notice.type === "interrupted" || notice.type === "network" || (notice.type === "unavailable" && notice.reason === "ai");
+
+  return (
+    <div role="status" className="ml-10 rounded-xl border-2 border-dashed border-ink bg-card px-3 py-2 text-xs leading-relaxed">
+      <p>{text}</p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        {notice.type === "unavailable" && (
+          <a href={`mailto:${profile.email}`} className="mt-1 break-all font-bold underline">
+            {profile.email}
+          </a>
+        )}
+        {canRetry && (
+          <button type="button" onClick={onRetry} className="mt-1 flex items-center gap-1 rounded-full border-2 border-ink px-3 py-0.5 font-bold hover:bg-sun">
+            <RotateCcw size={12} aria-hidden /> Retry
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [input, setInput] = useState("");
-  const [msgs, setMsgs] = useState<Msg[]>([
-    { role: "bot", text: chatGreeting(profile.name.split(" ")[0]), time: "" },
-  ]);
+  const { messages, input, setInput, busy, notice, send, retry } = useChat();
   const logRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  // The greeting is only for show: it is never sent to the assistant.
+  const shown: { role: Role; text: string; time: string }[] = [
+    { role: "assistant", text: chatGreeting(profile.name.split(" ")[0]), time: "" },
+    ...messages,
+  ];
+  // The typing dots stay until the first piece of the reply arrives.
+  const waiting = busy && shown[shown.length - 1].role === "user";
 
   // Scroll only the message list. scrollIntoView would also scroll the panel around it (it is overflow-hidden),
   // which pushed the header and messages out of view on phones and left a blank sheet.
   useEffect(() => {
     const log = logRef.current;
     log?.scrollTo({ top: log.scrollHeight, behavior: open ? "smooth" : "auto" });
-  }, [msgs, busy, open]);
+  }, [messages, busy, notice, open]);
+
+  // The box grows with its content, up to a limit, so a pasted job description can be read and edited.
+  useEffect(() => {
+    const box = inputRef.current;
+    if (!box) return;
+    box.style.height = "auto";
+    // The extra 4px is the top and bottom border.
+    box.style.height = `${Math.min(box.scrollHeight + 4, 128)}px`;
+  }, [input, open]);
 
   // Keep the cursor in the box on desktop (not on phones, where it would pop the keyboard up).
   useEffect(() => {
@@ -89,21 +129,16 @@ export function ChatWidget() {
     };
   }, [open]);
 
-  const send = (text: string) => {
-    const t = text.trim();
-    if (!t || busy) return;
-    setMsgs((m) => [...m, { role: "user", text: t, time: now() }]);
-    setInput("");
-    setBusy(true);
-    setTimeout(() => {
-      setMsgs((m) => [...m, { role: "bot", text: mockReply(t), time: now() }]);
-      setBusy(false);
-    }, 700);
-  };
-
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    send(input);
+    void send(input);
+  };
+
+  // Enter sends, as before. Shift+Enter adds a line. Enter that only finishes typing a word (IME) is ignored.
+  const onInputKey = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    if (!busy) void send(input);
   };
 
   return (
@@ -143,7 +178,7 @@ export function ChatWidget() {
           </header>
 
           <div ref={logRef} className="flex-1 space-y-4 overflow-y-auto bg-[radial-gradient(color-mix(in_srgb,var(--ink)_16%,transparent)_0.8px,transparent_0.8px)] [background-size:16px_16px] bg-fixed p-4" role="log" aria-live="polite" aria-label="Conversation" aria-busy={busy}>
-            {msgs.map((m, i) => {
+            {shown.map((m, i) => {
               const user = m.role === "user";
               return (
                 <motion.div
@@ -160,24 +195,25 @@ export function ChatWidget() {
                         user ? "rounded-br-sm bg-sky" : "rounded-bl-sm bg-card"
                       }`}
                     >
-                      {m.text}
+                      {m.text.trim()}
                     </p>
                     <span className="mt-1 px-1 text-[10px] text-muted">
                       <span className="sr-only">{user ? "You said, " : "Reply, "}</span>
-                      {user ? "You" : profile.name.split(" ")[0]}{m.time && ` · ${m.time}`}
+                      {user ? "You" : "AI assistant"}{m.time && ` · ${m.time}`}
                     </span>
                   </div>
                 </motion.div>
               );
             })}
-            {busy && <TypingBubble />}
+            {waiting && <TypingBubble />}
+            {notice && <Notice notice={notice} onRetry={retry} />}
             {/* chips stay available after every bot reply, so a visitor is never left at a dead end */}
-            {!busy && msgs[msgs.length - 1]?.role === "bot" && (
+            {!busy && (
               <div className="flex flex-wrap gap-2 pl-10 pt-1">
                 {suggestedPrompts.map((p) => (
                   <button
                     key={p}
-                    onClick={() => send(p)}
+                    onClick={() => void send(p)}
                     className="rounded-full border-2 border-ink bg-card px-3 py-1 text-xs font-semibold hover:bg-sun"
                   >
                     {p}
@@ -187,16 +223,19 @@ export function ChatWidget() {
             )}
           </div>
 
-          <form onSubmit={onSubmit} className="flex gap-2 border-t-2 border-ink bg-card p-3">
-            <input
+          <form onSubmit={onSubmit} className="flex items-end gap-2 border-t-2 border-ink bg-card p-3">
+            {/* No maxLength: it would cut a pasted message without saying so. */}
+            <textarea
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={onInputKey}
+              rows={1}
               placeholder="Ask anything…"
               aria-label="Your question"
-              className="min-w-0 flex-1 rounded-full border-2 border-ink bg-card px-4 py-2 text-sm outline-none focus:bg-sun/30"
+              className="min-h-11 min-w-0 flex-1 resize-none rounded-3xl border-2 border-ink bg-card px-4 py-2.5 text-sm leading-5 outline-none focus:bg-sun/30"
             />
-            <button type="submit" aria-label="Send" disabled={!input.trim() || busy} className="grid size-11 place-items-center rounded-full border-2 border-ink bg-coral shadow-[2px_2px_0_var(--shadow)] transition enabled:hover:-translate-y-0.5 disabled:opacity-50">
+            <button type="submit" aria-label="Send" disabled={!input.trim() || busy} className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-coral shadow-[2px_2px_0_var(--shadow)] transition enabled:hover:-translate-y-0.5 disabled:opacity-50">
               <Send size={16} aria-hidden />
             </button>
           </form>
