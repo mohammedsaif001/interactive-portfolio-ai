@@ -28,12 +28,12 @@ Ask for one task at a time, for example: "Do T9."
 
 | Done | Task | Owner | Needs |
 |---|---|---|---|
-| [ ] | T1 Google AI Studio | You | none |
-| [ ] | T2 Pinecone account | You | none |
-| [ ] | T3 Neon database | You | none |
-| [ ] | T4 Resend account | You | none |
+| [x] | T1 Google AI Studio | You | none |
+| [x] | T2 Pinecone account | You | none |
+| [x] | T3 Neon database | You | none |
+| [x] | T4 Resend account | You | none |
 | [x] | T5 Project setup | Agent | none |
-| [ ] | T6 Local keys | You | T1–T5 |
+| [x] | T6 Local keys | You | T1–T5 |
 | [ ] | T7 Basic facts | Both | T5 |
 | [ ] | T8 First knowledge documents | Both | T7 |
 | [ ] | T9 Chunking | Agent | T5 |
