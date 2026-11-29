@@ -32,7 +32,7 @@ Ask for one task at a time, for example: "Do T9."
 | [ ] | T2 Pinecone account | You | none |
 | [ ] | T3 Neon database | You | none |
 | [ ] | T4 Resend account | You | none |
-| [ ] | T5 Project setup | Agent | none |
+| [x] | T5 Project setup | Agent | none |
 | [ ] | T6 Local keys | You | T1–T5 |
 | [ ] | T7 Basic facts | Both | T5 |
 | [ ] | T8 First knowledge documents | Both | T7 |
@@ -111,8 +111,8 @@ export type ChatEvent =
 | `LONG_MESSAGE_CHARS` (search in parts above this) | 600 |
 | `SEARCH_PART_CHARS` / `MAX_SEARCH_PARTS` | 500 / 8 |
 | `TOP_K` per search | 6 |
-| `MAX_CONTEXT_CHUNKS` / for long messages | 10 / 14 |
-| Embedding size | 768 |
+| `MAX_CONTEXT_CHUNKS` / `MAX_CONTEXT_CHUNKS_LONG` (long messages) | 10 / 14 |
+| `EMBEDDING_SIZE` | 768 |
 
 If a long message needs more than 8 parts, make the parts larger. Never drop the end of the message.
 
@@ -145,6 +145,7 @@ None of these may start with `NEXT_PUBLIC_`.
 - **Terms** ([effective 23 March 2026](https://ai.google.dev/gemini-api/terms)): apps made available to users in the EEA, Switzerland or UK may use only paid services. On unpaid services, Google may use inputs and outputs to improve products, human reviewers may read them, and it says not to submit sensitive, confidential or personal information. API users must be 18+, and apps must not be directed at or likely to be used by under-18s.
 - **Package versions on npm:** `@google/genai` 3.6.1, `@pinecone-database/pinecone` 9.2.0, `@neondatabase/serverless` 1.2.2, `resend` 6.41.0, `vitest` 5.1.2.
 - **Install conflict:** Vitest 5 fails to install while the project has `@types/node` `^20`. Use `^24`, which matches the local Node 24.
+- **Windows drive letter (found in T5):** if the terminal's path starts with lowercase `c:`, `npm test` fails with `Cannot read properties of undefined (reading 'config')` before any test runs. Run it from a path that starts with `C:`.
 - **Pinecone SDK 9.2.0 types:** `upsert({ records })`, `query({ vector, topK, includeMetadata })`, `listPaginated({ paginationToken })`, `deleteMany({ ids })`.
 - **Resend:** without a verified domain, `onboarding@resend.dev` [sends only to your account email](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
 - **Next.js:** `after()` from `next/server` runs work after the response. The project has `cacheComponents: true`, so confirm route code with `npm run build`.
@@ -191,12 +192,12 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** modify `package.json`, `.gitignore`; create `vitest.config.mts`, `.env.example`, `src/lib/assistant/types.ts`, `src/lib/assistant/config.ts`, `tests/config.test.ts`.
 
-- [ ] Install `@google/genai`, `@pinecone-database/pinecone`, `@neondatabase/serverless`, `resend` and `server-only`.
-- [ ] Set `@types/node` to `^24`, then install `vitest` and `tsx` as dev dependencies. Don't use `--force` or `--legacy-peer-deps`.
-- [ ] Add `"test": "vitest run"`. Configure the `@` alias to `src`.
-- [ ] Add the types and starting values from "Shared contracts".
-- [ ] Create `.env.example` with every variable name and no secrets. `.gitignore` currently ignores `.env*`, so add `!.env.example` after that line.
-- [ ] Add one small test that checks the config values are consistent.
+- [x] Install `@google/genai`, `@pinecone-database/pinecone`, `@neondatabase/serverless`, `resend` and `server-only`.
+- [x] Set `@types/node` to `^24`, then install `vitest` and `tsx` as dev dependencies. Don't use `--force` or `--legacy-peer-deps`.
+- [x] Add `"test": "vitest run"`. Configure the `@` alias to `src`.
+- [x] Add the types and starting values from "Shared contracts".
+- [x] Create `.env.example` with every variable name and no secrets. `.gitignore` currently ignores `.env*`, so add `!.env.example` after that line.
+- [x] Add one small test that checks the config values are consistent.
 
 **Done when:** `npm test` and `npm run build` pass, and Git shows `.env.example` but would ignore `.env.local`.
 

@@ -1,0 +1,25 @@
+// Starting values for the chat assistant. Tune them later using the answer tests.
+
+/** Longest new visitor message. Enough for a typical job description. */
+export const MAX_MESSAGE_CHARS = 6000;
+
+/** How many earlier turns are kept, and how long each one may be. */
+export const MAX_HISTORY_TURNS = 8;
+export const MAX_HISTORY_CHARS = 1500;
+
+/** Messages longer than this are searched in parts. */
+export const LONG_MESSAGE_CHARS = 600;
+
+/** Target size and number of those parts. If more are needed, make the parts larger. */
+export const SEARCH_PART_CHARS = 500;
+export const MAX_SEARCH_PARTS = 8;
+
+/** Results requested from each search. */
+export const TOP_K = 6;
+
+/** Most chunks added to the prompt, with a higher cap for long messages. */
+export const MAX_CONTEXT_CHUNKS = 10;
+export const MAX_CONTEXT_CHUNKS_LONG = 14;
+
+/** Vector size, shared by documents, questions and the Pinecone index. */
+export const EMBEDDING_SIZE = 768;
