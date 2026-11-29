@@ -1,8 +1,9 @@
 import "server-only";
 import { GoogleGenAI } from "@google/genai";
-import { EMBEDDING_SIZE } from "@/lib/assistant/config";
+import { EMBEDDING_SIZE, MAX_OUTPUT_TOKENS, MODEL_TIMEOUT_MS } from "@/lib/assistant/config";
 import { documentInput, embedInBatches, queryInput, retryOnQuota } from "@/lib/assistant/embedding";
-import type { Chunk } from "@/lib/assistant/types";
+import { toModelContents } from "@/lib/assistant/fallback";
+import type { ChatTurn, Chunk } from "@/lib/assistant/types";
 import { requireEnv } from "./env";
 
 let client: GoogleGenAI | undefined;
@@ -26,3 +27,19 @@ export const embedDocuments = (chunks: Chunk[]) =>
 
 /** Used while a visitor waits, so it gives up sooner than indexing does. */
 export const embedQueries = (texts: string[]) => embedInBatches(texts.map(queryInput), (batch) => sendBatch(batch, 10_000));
+
+/** One attempt with one model. No retries here: a failure moves on to the backup model. */
+export async function* streamModel(model: string, system: string, messages: ChatTurn[], signal: AbortSignal): AsyncIterable<string> {
+  // A visitor who has left must not cost another request.
+  signal.throwIfAborted();
+  const stream = await gemini().models.generateContentStream({
+    model,
+    contents: toModelContents(messages),
+    config: {
+      systemInstruction: system,
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
+      abortSignal: AbortSignal.any([signal, AbortSignal.timeout(MODEL_TIMEOUT_MS)]),
+    },
+  });
+  for await (const chunk of stream) if (chunk.text) yield chunk.text;
+}

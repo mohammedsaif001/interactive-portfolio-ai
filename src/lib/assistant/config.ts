@@ -21,5 +21,11 @@ export const TOP_K = 6;
 export const MAX_CONTEXT_CHUNKS = 10;
 export const MAX_CONTEXT_CHUNKS_LONG = 14;
 
+/** Time limit for one model attempt, from the request to the last piece of the reply. */
+export const MODEL_TIMEOUT_MS = 25_000;
+
+/** Longest reply. Models that think first count that thinking in this limit too. */
+export const MAX_OUTPUT_TOKENS = 2048;
+
 /** Vector size, shared by documents, questions and the Pinecone index. */
 export const EMBEDDING_SIZE = 768;
