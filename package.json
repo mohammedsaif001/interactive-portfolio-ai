@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "index:knowledge": "tsx --conditions=react-server --env-file=.env.local scripts/index-knowledge.ts",
+    "db:setup": "tsx --conditions=react-server --env-file=.env.local scripts/setup-db.ts",
     "deploy": "next build && node scripts/package-deploy.mjs"
   },
   "dependencies": {
