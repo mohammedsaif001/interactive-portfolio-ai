@@ -19,7 +19,8 @@ export const TOP_K = 6;
 
 /** Most chunks added to the prompt, with a higher cap for long messages. */
 export const MAX_CONTEXT_CHUNKS = 10;
-export const MAX_CONTEXT_CHUNKS_LONG = 14;
+/** Raised from 14 after the answer tests: a long job description missed a relevant project. */
+export const MAX_CONTEXT_CHUNKS_LONG = 18;
 
 /** If search takes longer than this, the chat answers from the basic facts. */
 export const RETRIEVAL_TIMEOUT_MS = 12_000;
@@ -32,6 +33,14 @@ export const MODEL_TIMEOUT_MS = 25_000;
 
 /** Longest reply. Models that think first count that thinking in this limit too. */
 export const MAX_OUTPUT_TOKENS = 2048;
+
+/** The "Hiring for a role?" card appears once this many replies have been completed. */
+export const LEAD_CARD_AFTER_ANSWERS = 3;
+
+/** Contact form limits: each visitor by the hour, everyone by the day to protect the email quota. */
+export const LEAD_LIMITS_PER_VISITOR_HOUR = 5;
+export const LEAD_LIMITS_PER_DAY = 50;
+export const MAX_LEAD_BODY_BYTES = 32 * 1024;
 
 /** Vector size, shared by documents, questions and the Pinecone index. */
 export const EMBEDDING_SIZE = 768;
