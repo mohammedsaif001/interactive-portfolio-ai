@@ -21,6 +21,12 @@ export const TOP_K = 6;
 export const MAX_CONTEXT_CHUNKS = 10;
 export const MAX_CONTEXT_CHUNKS_LONG = 14;
 
+/** If search takes longer than this, the chat answers from the basic facts. */
+export const RETRIEVAL_TIMEOUT_MS = 12_000;
+
+/** Largest chat request body: room for the history and a long new message in any language. */
+export const MAX_BODY_BYTES = 256 * 1024;
+
 /** Time limit for one model attempt, from the request to the last piece of the reply. */
 export const MODEL_TIMEOUT_MS = 25_000;
 
