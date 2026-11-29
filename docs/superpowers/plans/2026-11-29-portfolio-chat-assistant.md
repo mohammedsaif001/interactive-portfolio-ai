@@ -34,7 +34,7 @@ Ask for one task at a time, for example: "Do T9."
 | [x] | T4 Resend account | You | none |
 | [x] | T5 Project setup | Agent | none |
 | [x] | T6 Local keys | You | T1–T5 |
-| [ ] | T7 Basic facts | Both | T5 |
+| [x] | T7 Basic facts | Both | T5 |
 | [ ] | T8 First knowledge documents | Both | T7 |
 | [ ] | T9 Chunking | Agent | T5 |
 | [ ] | T10 Embeddings and indexing | Agent | T6, T8, T9 |
@@ -220,15 +220,15 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** modify `src/constants/basics.ts`; create `src/lib/assistant/basicFacts.ts`, `tests/basicFacts.test.ts`.
 
-- [ ] Agent asks you to confirm:
+- [x] Agent asks you to confirm:
   - total experience as one sentence (`resume.ts` says "around 4.5 years"), and whether it includes the October 2021 internship;
   - GenAI experience, if you want it stated;
   - whether "open to immediate joining" is still true, and your notice period if it isn't;
   - work mode and relocation wording.
-- [ ] Add the approved values to `basics.ts`: `experienceStatement`, `startedWorking`, `workMode`.
-- [ ] Write `buildBasicFacts(profile): string` with **only**: name, role, location, started working, experience statement, email, social links, availability, work mode.
-- [ ] Test that these appear, and that projects, recommendations and other fields don't.
-- [ ] If an answer conflicts with `faqs.ts`, `seo.ts`, `public/llms.txt` or `resume.ts`, list the conflicts and ask before changing them.
+- [x] Add the approved values to `basics.ts`: `experienceStatement`, `startedWorking`, `workMode`.
+- [x] Write `buildBasicFacts(profile): string` with **only**: name, role, location, started working, experience statement, email, social links, availability, work mode.
+- [x] Test that these appear, and that projects, recommendations and other fields don't.
+- [x] If an answer conflicts with `faqs.ts`, `seo.ts`, `public/llms.txt` or `resume.ts`, list the conflicts and ask before changing them.
 
 **Done when:** you have approved the exact text the function produces.
 
@@ -327,6 +327,7 @@ None of these may start with `NEXT_PUBLIC_`.
 - [ ] For `null`: answer basic questions, otherwise say detail is temporarily unavailable.
 - [ ] For salary, use only retrieved approved wording. If none was retrieved, point to the contact form.
 - [ ] For interview, availability or salary questions: answer first, then mention the "Get in touch" link.
+- [ ] Joining: say he is able to join immediately, and ask the visitor to get in touch with him directly about how soon. For relocation, share what he is open to, don’t say yes or no to a permanent move, and point to him directly. Don’t lead with what he can’t do. State no joining date, notice period or length of GenAI experience; answer diplomatically and suggest contacting or emailing him.
 
 **Done when:** tests cover the `null`, empty and filled cases.
 
