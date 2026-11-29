@@ -5,7 +5,7 @@ import type { ChatRequest, ChatTurn, Lead } from "./types";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LEAD_EMAIL = /^[^\s@,;<>()"]+@[^\s@,;<>()"]+\.[^\s@,;<>()"]{2,}$/;
-const LEAD_LIMITS = { name: 100, email: 254, phone: 40, company: 100, role: 100, message: 2000 } as const;
+export const LEAD_LIMITS = { name: 100, email: 254, phone: 40, company: 100, role: 100, message: 2000 } as const;
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
