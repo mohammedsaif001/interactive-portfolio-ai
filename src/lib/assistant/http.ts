@@ -22,6 +22,15 @@ export async function readBody(request: Request, maxBytes: number): Promise<stri
   }
 }
 
+/** Returns undefined for text that is not valid JSON, which validation then rejects. */
+export function parseJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Streams chat events, one JSON object per line. If the visitor leaves, the work is aborted and
  * then run to its end, so that `onResult` still gets the partial result.
