@@ -37,12 +37,18 @@ function splitLong(message: string): string[] {
   return parts;
 }
 
+/**
+ * Searched along with the parts of a long message, usually a job description. A job's wording can
+ * miss a relevant project, so this brings in the overview documents that list them.
+ */
+export const OVERVIEW_SEARCH_TEXT = "Overview of Mohammed's GenAI projects, AI assistant work and technical skills";
+
 /** What to search for. Only the visitor's own words are used. */
 export function buildSearchTexts(messages: ChatTurn[]): string[] {
   const visitor = messages.filter((m) => m.role === "user").map((m) => m.text.trim());
   const question = visitor.pop();
   if (!question) return [];
-  if (question.length > LONG_MESSAGE_CHARS) return splitLong(question);
+  if (question.length > LONG_MESSAGE_CHARS) return [...splitLong(question), OVERVIEW_SEARCH_TEXT];
 
   const earlier = visitor.slice(-2);
   // The second text lets a follow-up such as "what was hard about it?" find the right topic.

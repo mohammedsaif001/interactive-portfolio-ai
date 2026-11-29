@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { LONG_MESSAGE_CHARS, MAX_MESSAGE_CHARS, MAX_SEARCH_PARTS, SEARCH_PART_CHARS } from "@/lib/assistant/config";
-import { buildSearchTexts, mergeMatches } from "@/lib/assistant/search";
+import { buildSearchTexts, mergeMatches, OVERVIEW_SEARCH_TEXT } from "@/lib/assistant/search";
 import type { ChatTurn, Match } from "@/lib/assistant/types";
 
 const user = (text: string): ChatTurn => ({ role: "user", text });
 const bot = (text: string): ChatTurn => ({ role: "assistant", text });
 const words = (text: string) => text.split(/\s+/).filter(Boolean);
+
+/** The parts of a long message, without the overview search added after them. */
+const messageParts = (messages: ChatTurn[]) => buildSearchTexts(messages).slice(0, -1);
 
 describe("buildSearchTexts", () => {
   it("searches a short first question once", () => {
@@ -34,10 +37,18 @@ describe("buildSearchTexts", () => {
     expect(buildSearchTexts([user(text)])).toEqual([text]);
   });
 
+  it("adds one search for the overview documents after a long message", () => {
+    const texts = buildSearchTexts([user("We need careful engineers. ".repeat(60))]);
+
+    expect(texts.at(-1)).toBe(OVERVIEW_SEARCH_TEXT);
+    expect(texts.filter((text) => text === OVERVIEW_SEARCH_TEXT)).toHaveLength(1);
+    expect(buildSearchTexts([user("What is Grounded Brain?")])).not.toContain(OVERVIEW_SEARCH_TEXT);
+  });
+
   it("splits a long message into parts that cover all of it, in order", () => {
     const message = Array.from({ length: 40 }, (_, i) => `Requirement ${i}: build and review services. Ship them.`).join("\n");
 
-    const parts = buildSearchTexts([user("earlier"), bot("x"), user(message)]);
+    const parts = messageParts([user("earlier"), bot("x"), user(message)]);
 
     expect(parts.length).toBeGreaterThan(1);
     expect(words(parts.join(" "))).toEqual(words(message));
@@ -47,7 +58,7 @@ describe("buildSearchTexts", () => {
   it("makes parts larger instead of dropping the end of a 6000-character message", () => {
     const message = `${"We need careful engineers. ".repeat(230).slice(0, MAX_MESSAGE_CHARS - 20)} FINAL_REQUIREMENT`;
 
-    const parts = buildSearchTexts([user(message)]);
+    const parts = messageParts([user(message)]);
 
     expect(parts.length).toBeLessThanOrEqual(MAX_SEARCH_PARTS);
     expect(parts[parts.length - 1]).toMatch(/FINAL_REQUIREMENT$/);
@@ -57,7 +68,7 @@ describe("buildSearchTexts", () => {
   it("covers a long message with no spaces, lines or sentences", () => {
     const message = "x".repeat(MAX_MESSAGE_CHARS);
 
-    const parts = buildSearchTexts([user(message)]);
+    const parts = messageParts([user(message)]);
 
     expect(parts.length).toBeLessThanOrEqual(MAX_SEARCH_PARTS);
     expect(parts.join("")).toBe(message);
