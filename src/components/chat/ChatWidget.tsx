@@ -7,6 +7,7 @@ import { profile } from "@/constants";
 import { DoodleAvatar } from "@/components/ui/DoodleAvatar";
 import { useChat, type ChatNotice } from "@/components/chat/useChat";
 import { MAX_MESSAGE_CHARS } from "@/lib/assistant/config";
+import { followTarget } from "@/lib/assistant/reveal";
 import { chatGreeting, chatInterrupted, chatNetworkError, chatStatus, chatTooLong, chatUnavailable, suggestedPrompts } from "@/constants/chat";
 
 type Role = "user" | "assistant";
@@ -84,6 +85,8 @@ export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const { messages, input, setInput, busy, notice, send, retry } = useChat();
   const logRef = useRef<HTMLDivElement>(null);
+  // Whether the conversation moves by itself as a reply grows. Scrolling by hand turns it off.
+  const following = useRef(true);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   // The greeting is only for show: it is never sent to the assistant.
   const shown: { role: Role; text: string; time: string }[] = [
@@ -97,8 +100,24 @@ export function ChatWidget() {
   // which pushed the header and messages out of view on phones and left a blank sheet.
   useEffect(() => {
     const log = logRef.current;
-    log?.scrollTo({ top: log.scrollHeight, behavior: open ? "smooth" : "auto" });
+    if (!log) return;
+    const bottom = log.scrollHeight - log.clientHeight;
+    // A new question, or a notice that needs attention: glide to the end and follow what comes next.
+    if (notice || messages.at(-1)?.role !== "assistant") {
+      following.current = true;
+      log.scrollTo({ top: bottom, behavior: "smooth" });
+      return;
+    }
+    if (!following.current) return;
+    // While a reply grows, small instant steps look smoother than restarting a gliding scroll.
+    const reply = log.querySelector("[data-latest-reply]");
+    const replyTop = reply ? reply.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop : null;
+    log.scrollTop = followTarget(bottom, replyTop);
   }, [messages, busy, notice, open]);
+
+  const stopFollowing = () => {
+    following.current = false;
+  };
 
   // The box grows with its content, up to a limit, so a pasted job description can be read and edited.
   useEffect(() => {
@@ -177,12 +196,13 @@ export function ChatWidget() {
             </button>
           </header>
 
-          <div ref={logRef} className="flex-1 space-y-4 overflow-y-auto bg-[radial-gradient(color-mix(in_srgb,var(--ink)_16%,transparent)_0.8px,transparent_0.8px)] [background-size:16px_16px] bg-fixed p-4" role="log" aria-live="polite" aria-label="Conversation" aria-busy={busy}>
+          <div ref={logRef} onWheel={stopFollowing} onTouchMove={stopFollowing} onPointerDown={stopFollowing} onKeyDown={stopFollowing} className="flex-1 space-y-4 overflow-y-auto bg-[radial-gradient(color-mix(in_srgb,var(--ink)_16%,transparent)_0.8px,transparent_0.8px)] [background-size:16px_16px] bg-fixed p-4" role="log" aria-live="polite" aria-label="Conversation" aria-busy={busy}>
             {shown.map((m, i) => {
               const user = m.role === "user";
               return (
                 <motion.div
                   key={i}
+                  data-latest-reply={!user && i === shown.length - 1 ? "" : undefined}
                   initial={{ opacity: 0, y: 10, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
@@ -243,7 +263,10 @@ export function ChatWidget() {
       )}
 
       <button
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          following.current = true;
+          setOpen((o) => !o);
+        }}
         aria-label={open ? "Close chat" : "Ask me anything"}
         aria-expanded={open}
         aria-haspopup="dialog"

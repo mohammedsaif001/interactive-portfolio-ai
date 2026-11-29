@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createId, sendChat, toRequestTurns, type SendOutcome } from "@/lib/assistant/clientChat";
 import { MAX_MESSAGE_CHARS } from "@/lib/assistant/config";
+import { createTypist } from "@/lib/assistant/reveal";
 import type { ChatTurn } from "@/lib/assistant/types";
 import { cleanRef } from "@/lib/assistant/validate";
 
@@ -41,11 +42,15 @@ export function useChat() {
   const history = useRef<ChatMessage[]>([]);
   const sending = useRef(false);
   const abort = useRef<AbortController | null>(null);
+  const typing = useRef<ReturnType<typeof createTypist> | null>(null);
 
   // Captures ?ref= on the first load, before the visitor does anything.
   useEffect(() => {
     tabSession();
-    return () => abort.current?.abort();
+    return () => {
+      abort.current?.abort();
+      typing.current?.stop();
+    };
   }, []);
 
   const update = (next: ChatMessage[]) => {
@@ -70,17 +75,20 @@ export function useChat() {
     const asked: ChatMessage[] = [...history.current, { role: "user", text, time: now() }];
     update(asked);
 
-    let reply = "";
     const time = now();
+    // Large blocks of text are revealed smoothly, or at once for visitors who ask for less motion.
+    const typist = createTypist((visible) => update([...asked, { role: "assistant", text: visible, time }]), {
+      instant: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+    typing.current = typist;
     abort.current = new AbortController();
     const outcome = await sendChat(
       { ...tabSession(), messages: toRequestTurns(asked) },
-      (piece) => {
-        reply += piece;
-        update([...asked, { role: "assistant", text: reply, time }]);
-      },
+      typist.add,
       { signal: abort.current.signal },
     );
+    // The reply counts as finished once all of it is on screen.
+    await typist.finish();
 
     if (outcome.type === "too_long") {
       update(asked.slice(0, -1));
