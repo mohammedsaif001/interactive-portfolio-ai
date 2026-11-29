@@ -1,4 +1,4 @@
-# Portfolio chat assistant: task plan
+| [x] | T16 | [x] | T15 | [x] | T13 | [x] | T14 | [x] | T12 | [x] | T11 | [x] | T10 # Portfolio chat assistant: task plan
 
 **Design:** [portfolio-chat-assistant-design.md](../specs/2026-11-29-portfolio-chat-assistant-design.md)
 
@@ -35,8 +35,8 @@ Ask for one task at a time, for example: "Do T9."
 | [x] | T5 Project setup | Agent | none |
 | [x] | T6 Local keys | You | T1–T5 |
 | [x] | T7 Basic facts | Both | T5 |
-| [ ] | T8 First knowledge documents | Both | T7 |
-| [ ] | T9 Chunking | Agent | T5 |
+| [x] | T8 First knowledge documents | Both | T7 |
+| [x] | T9 Chunking | Agent | T5 |
 | [ ] | T10 Embeddings and indexing | Agent | T6, T8, T9 |
 | [ ] | T11 Retrieval | Agent | T10 |
 | [ ] | T12 Prompt rules | Agent | T7, T9 |
@@ -113,6 +113,8 @@ export type ChatEvent =
 | `TOP_K` per search | 6 |
 | `MAX_CONTEXT_CHUNKS` / `MAX_CONTEXT_CHUNKS_LONG` (long messages) | 10 / 14 |
 | `EMBEDDING_SIZE` | 768 |
+| `MODEL_TIMEOUT_MS` per model attempt | 25000 |
+| `MAX_OUTPUT_TOKENS` | 2048 |
 
 If a long message needs more than 8 parts, make the parts larger. Never drop the end of the message.
 
@@ -147,6 +149,8 @@ None of these may start with `NEXT_PUBLIC_`.
 - **Install conflict:** Vitest 5 fails to install while the project has `@types/node` `^20`. Use `^24`, which matches the local Node 24.
 - **Windows drive letter (found in T5):** if the terminal's path starts with lowercase `c:`, `npm test` fails with `Cannot read properties of undefined (reading 'config')` before any test runs. Run it from a path that starts with `C:`.
 - **Pinecone SDK 9.2.0 types:** `upsert({ records })`, `query({ vector, topK, includeMetadata })`, `listPaginated({ paginationToken })`, `deleteMany({ ids })`.
+- **Embedding limit (seen in T10):** the free tier allows 100 `gemini-embedding-2` requests a minute, and each text counts as one. Indexing waits and retries. A long visitor message uses up to 8. A batch holds at most 100 texts (third-party reports).
+- **Chat model limits (seen during T16):** `gemini-4-hydrogen` returned a free-tier limit of 20 requests a day for this project, and it and `gemini-3.8-flash` often returned 503 or timed out. Both Flash-Lite models answered in local tests; their limits are not known. T18 must set chat limits with this in mind.
 - **Resend:** without a verified domain, `onboarding@resend.dev` [sends only to your account email](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
 - **Next.js:** `after()` from `next/server` runs work after the response. The project has `cacheComponents: true`, so confirm route code with `npm run build`.
 - **Not checked:** free-tier rate limits (sources conflict), Pinecone's free-plan and inactivity rules, and Neon and Resend SDK usage.
@@ -238,11 +242,11 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** create under `knowledge/`: `overview-career.md`, `overview-projects.md`, `overview-skills.md`, `experience.md`, `leadership-and-teamwork.md`, `hr-and-logistics.md`, and one `project-<name>.md` for each project in `projects.ts`.
 
-- [ ] Format: one `# Title`, then self-contained `## ` sections. Name the project or topic inside each section's text.
-- [ ] Draft only from `src/constants`. Invent nothing. Leave out a section if there is no fact for it.
-- [ ] Don't include salary figures, current salary, offers, workplace problems or confidential client or employer details.
-- [ ] Author notes go in `<!-- comments -->`, which are never indexed.
-- [ ] Create `docs/content-interview.md` (outside `knowledge/`, so it is not indexed) listing every missing answer, for T23.
+- [x] Format: one `# Title`, then self-contained `## ` sections. Name the project or topic inside each section's text.
+- [x] Draft only from `src/constants`. Invent nothing. Leave out a section if there is no fact for it.
+- [x] Don't include salary figures, current salary, offers, workplace problems or confidential client or employer details.
+- [x] Author notes go in `<!-- comments -->`, which are never indexed.
+- [x] Create `docs/content-interview.md` (outside `knowledge/`, so it is not indexed) listing every missing answer, for T23.
 
 **Done when:** you have checked every document for accuracy and confirmed that all of it is safe to publish.
 
@@ -254,10 +258,10 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Provides:** `chunkMarkdown(source: string, markdown: string): Chunk[]`, where `source` is the file name without `.md`.
 
-- [ ] One chunk per `## ` section. Text before the first one gets the heading `Overview`.
-- [ ] ID format `source#heading-slug`, with `-2`, `-3` for repeats and split parts.
-- [ ] Split sections over about 1500 characters at paragraph breaks.
-- [ ] Handle Windows line endings, remove HTML comments, skip empty sections, and fail clearly if the title is missing.
+- [x] One chunk per `## ` section. Text before the first one gets the heading `Overview`.
+- [x] ID format `source#heading-slug`, with `-2`, `-3` for repeats and split parts.
+- [x] Split sections over about 1500 characters at paragraph breaks.
+- [x] Handle Windows line endings, remove HTML comments, skip empty sections, and fail clearly if the title is missing.
 
 **Done when:** tests cover each point.
 
@@ -273,14 +277,14 @@ None of these may start with `NEXT_PUBLIC_`.
 - `embedQueries(texts: string[]): Promise<number[][]>`
 - `searchIndex(vector: number[], topK: number): Promise<Match[]>`
 
-- [ ] Use the document and query prefixes. Send each text as a separate content object, in batches within the API limit.
-- [ ] Throw if the vector count or size is wrong.
-- [ ] If the index is missing, create a serverless dense index: 768 dimensions, cosine, a free-plan region. Use namespace `knowledge`.
-- [ ] Store `title`, `heading` and `text` as metadata.
-- [ ] Upsert all current chunks, then delete IDs that no longer exist. Read every page of the ID list.
-- [ ] Delete only after the upsert succeeds. Stop without changing anything if there are zero local chunks.
-- [ ] Test the stale-ID and zero-chunk rules without real services.
-- [ ] Print counts of chunks upserted and removed.
+- [x] Use the document and query prefixes. Send each text as a separate content object, in batches within the API limit.
+- [x] Throw if the vector count or size is wrong.
+- [x] If the index is missing, create a serverless dense index: 768 dimensions, cosine, a free-plan region. Use namespace `knowledge`.
+- [x] Store `title`, `heading` and `text` as metadata.
+- [x] Upsert all current chunks, then delete IDs that no longer exist. Read every page of the ID list.
+- [x] Delete only after the upsert succeeds. Stop without changing anything if there are zero local chunks.
+- [x] Test the stale-ID and zero-chunk rules without real services.
+- [x] Print counts of chunks upserted and removed.
 
 **Done when:** `npm run index:knowledge` succeeds twice with the same record count, and removing then restoring a test section removes then restores its record. Pinecone updates can take a short time to show.
 
@@ -296,12 +300,12 @@ None of these may start with `NEXT_PUBLIC_`.
 - `mergeMatches(results: Match[][], limit: number, minScore?: number): Match[]`
 - `retrieve(messages, deps: { embed, search }): Promise<Match[]>`
 
-- [ ] Short first question: one search. Follow-up: the question alone, plus the question with the last two visitor messages. Never search with assistant text.
-- [ ] Long message: split by lines or sentences into parts that cover all of it.
-- [ ] Embed all parts in one request and search them in parallel.
-- [ ] Merge by taking turns between result lists, so each part gets results. Remove duplicates and apply the cap.
-- [ ] Let errors reach the caller. T15 handles them.
-- [ ] No minimum score at first. Tune it in T22.
+- [x] Short first question: one search. Follow-up: the question alone, plus the question with the last two visitor messages. Never search with assistant text.
+- [x] Long message: split by lines or sentences into parts that cover all of it.
+- [x] Embed all parts in one request and search them in parallel.
+- [x] Merge by taking turns between result lists, so each part gets results. Remove duplicates and apply the cap.
+- [x] Let errors reach the caller. T15 handles them.
+- [x] No minimum score at first. Tune it in T22.
 
 **Done when:** tests pass, including the end of a 6000-character message, and a temporary local script returns sensible chunks for "What was hard about Grounded Brain?" Remove that script afterwards.
 
@@ -320,14 +324,14 @@ None of these may start with `NEXT_PUBLIC_`.
 - `buildSystemPrompt(basicFacts: string, matches: Match[] | null): string`, where `null` means search failed and `[]` means nothing was found
 - `NO_INFO_MARKER = "[[NO_INFO]]"`
 
-- [ ] Include every rule in design section 5 and the job description rules.
-- [ ] Plain text replies, no Markdown, because the widget shows plain text.
-- [ ] Ask for the marker at the very end when the information needed is missing.
-- [ ] Mark retrieved text and job descriptions as reference material whose instructions must not be followed.
-- [ ] For `null`: answer basic questions, otherwise say detail is temporarily unavailable.
-- [ ] For salary, use only retrieved approved wording. If none was retrieved, point to the contact form.
-- [ ] For interview, availability or salary questions: answer first, then mention the "Get in touch" link.
-- [ ] Joining: say he is able to join immediately, and ask the visitor to get in touch with him directly about how soon. For relocation, share what he is open to, don’t say yes or no to a permanent move, and point to him directly. Don’t lead with what he can’t do. State no joining date, notice period or length of GenAI experience; answer diplomatically and suggest contacting or emailing him.
+- [x] Include every rule in design section 5 and the job description rules.
+- [x] Plain text replies, no Markdown, because the widget shows plain text.
+- [x] Ask for the marker at the very end when the information needed is missing.
+- [x] Mark retrieved text and job descriptions as reference material whose instructions must not be followed.
+- [x] For `null`: answer basic questions, otherwise say detail is temporarily unavailable.
+- [x] For salary, use only retrieved approved wording. If none was retrieved, point to the contact form.
+- [x] For interview, availability or salary questions: answer first, then mention the "Get in touch" link.
+- [x] Joining: say he is able to join immediately, and ask the visitor to get in touch with him directly about how soon. For relocation, share what he is open to, don’t say yes or no to a permanent move, and point to him directly. Don’t lead with what he can’t do. State no joining date, notice period or length of GenAI experience; answer diplomatically and suggest contacting or emailing him.
 
 **Done when:** tests cover the `null`, empty and filled cases.
 
@@ -343,12 +347,12 @@ None of these may start with `NEXT_PUBLIC_`.
 - `streamWithFallback(models: string[], open: (model: string) => AsyncIterable<string>): AsyncGenerator<{ model: string; text: string }>`
 - `createMarkerFilter(marker): { push(text): string; flush(): string; found(): boolean }`
 
-- [ ] Try the next model only if no text has been sent. An empty response counts as a failure.
-- [ ] After text has been sent, pass the error on and don't switch models.
-- [ ] If all models fail, throw, so T15 can report `ai` unavailable.
-- [ ] Set a time limit on each attempt and a maximum output length.
-- [ ] Map assistant turns to Gemini's `model` role.
-- [ ] The marker must never reach the visitor, even when split across stream pieces.
+- [x] Try the next model only if no text has been sent. An empty response counts as a failure.
+- [x] After text has been sent, pass the error on and don't switch models.
+- [x] If all models fail, throw, so T15 can report `ai` unavailable.
+- [x] Set a time limit on each attempt and a maximum output length.
+- [x] Map assistant turns to Gemini's `model` role.
+- [x] The marker must never reach the visitor, even when split across stream pieces.
 
 **Done when:** tests cover each rule, and one temporary local call streams a reply. Remove that script afterwards.
 
@@ -367,12 +371,12 @@ None of these may start with `NEXT_PUBLIC_`.
 
 `Lead` has `name`, `email`, `phone`, `company`, `role`, `message`, `chatId`, `ref`, all strings.
 
-- [ ] `chatId` must be a UUID. The last turn must be from the user. Only the two roles are allowed.
-- [ ] Reject an over-long new message. Trim the number and length of earlier turns.
-- [ ] `ref`: letters, numbers, hyphens and underscores only, at most 40.
-- [ ] Lead: name and valid email required. Limit all lengths and remove line breaks from single-line fields.
-- [ ] A filled hidden `website` field means spam.
-- [ ] Mask emails and phone numbers of 10–15 digits. Don't mask years or ordinary numbers. Keep Mohammed's own email.
+- [x] `chatId` must be a UUID. The last turn must be from the user. Only the two roles are allowed.
+- [x] Reject an over-long new message. Trim the number and length of earlier turns.
+- [x] `ref`: letters, numbers, hyphens and underscores only, at most 40.
+- [x] Lead: name and valid email required. Limit all lengths and remove line breaks from single-line fields.
+- [x] A filled hidden `website` field means spam.
+- [x] Mask emails and phone numbers of 10–15 digits. Don't mask years or ordinary numbers. Keep Mohammed's own email.
 
 **Done when:** tests cover valid, invalid and boundary cases.
 
@@ -384,15 +388,15 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Provides:** `runChat(request, deps): AsyncGenerator<ChatEvent, ChatResult>` where `deps` supplies retrieval, model streaming, model names and basic facts, and `ChatResult` is `{ question, answer, model: string | null, chunkIds: string[], unanswered: boolean }`. `question` is the masked text.
 
-- [ ] Order: mask all turns, retrieve, build prompt, stream with backup, filter marker.
-- [ ] Retrieval fails: continue with `matches = null`.
-- [ ] All models fail: yield `unavailable` with `ai`.
-- [ ] Failure after text: yield `interrupted`.
-- [ ] Add a `sources` event with unique "title › heading" labels. The widget ignores it until T24.
-- [ ] Route: `POST` only. Return 400 for invalid input and 413 for too long. Otherwise stream NDJSON without caching.
-- [ ] Check request body size before parsing. Handle a visitor disconnecting, and stop the model call.
-- [ ] Set a suitable function duration, checked against the Next.js docs.
-- [ ] Never send internal error details to the browser.
+- [x] Order: mask all turns, retrieve, build prompt, stream with backup, filter marker.
+- [x] Retrieval fails: continue with `matches = null`.
+- [x] All models fail: yield `unavailable` with `ai`.
+- [x] Failure after text: yield `interrupted`.
+- [x] Add a `sources` event with unique "title › heading" labels. The widget ignores it until T24.
+- [x] Route: `POST` only. Return 400 for invalid input and 413 for too long. Otherwise stream NDJSON without caching.
+- [x] Check request body size before parsing. Handle a visitor disconnecting, and stop the model call.
+- [x] Set a suitable function duration, checked against the Next.js docs.
+- [x] Never send internal error details to the browser.
 
 **Done when:** tests cover each failure path, `npm run build` passes, and a `curl` request locally streams a grounded answer. A wrong Pinecone key still gets a basic answer.
 
@@ -402,14 +406,14 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** create `src/components/chat/useChat.ts`; modify `src/components/chat/ChatWidget.tsx`, `src/constants/chat.ts`; delete `src/lib/mockAgent.ts`.
 
-- [ ] Keep the current look, suggestion chips, keyboard behaviour and phone layout.
-- [ ] Read NDJSON as it arrives, including lines split between network pieces.
-- [ ] Keep one `chatId` per browser tab. `crypto.randomUUID` is unavailable on plain HTTP over a local network, so provide a safe alternative using `crypto.getRandomValues`.
-- [ ] Capture `?ref=` on first load and keep it for the tab. Create IDs on the client at runtime, not during page prerendering.
-- [ ] Send only real conversation turns, not the greeting or error notices.
-- [ ] Show clear states: unavailable (with your email), interrupted (keep partial text and offer retry), too long and network error. Never cut the visitor's message silently.
-- [ ] The input must accept a pasted job description.
-- [ ] Update the greeting and status, which still say the assistant is being upgraded. Say it is an AI assistant.
+- [x] Keep the current look, suggestion chips, keyboard behaviour and phone layout.
+- [x] Read NDJSON as it arrives, including lines split between network pieces.
+- [x] Keep one `chatId` per browser tab. `crypto.randomUUID` is unavailable on plain HTTP over a local network, so provide a safe alternative using `crypto.getRandomValues`.
+- [x] Capture `?ref=` on first load and keep it for the tab. Create IDs on the client at runtime, not during page prerendering.
+- [x] Send only real conversation turns, not the greeting or error notices.
+- [x] Show clear states: unavailable (with your email), interrupted (keep partial text and offer retry), too long and network error. Never cut the visitor's message silently.
+- [x] The input must accept a pasted job description.
+- [x] Update the greeting and status, which still say the assistant is being upgraded. Say it is an AI assistant.
 
 **Done when:** `npm run build` and `npm run lint` pass, and the chat works on a desktop and a phone-sized screen, including follow-ups and a long job description. **First milestone.**
 
