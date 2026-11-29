@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "index:knowledge": "tsx --conditions=react-server --env-file=.env.local scripts/index-knowledge.ts",
     "deploy": "next build && node scripts/package-deploy.mjs"
   },
   "dependencies": {
