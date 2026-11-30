@@ -1,8 +1,9 @@
 import { RETRIEVAL_TIMEOUT_MS } from "./config";
 import { streamWithFallback } from "./fallback";
+import { createLeakGuard, createOffTopicGate } from "./guard";
 import { createMarkerFilter } from "./markerFilter";
 import { maskContacts } from "./mask";
-import { buildSystemPrompt, NO_INFO_MARKER } from "./prompt";
+import { buildSystemPrompt, NO_INFO_MARKER, OFF_TOPIC_MARKER, OFF_TOPIC_REPLY, PROTECTED_RULES } from "./prompt";
 import type { ChatEvent, ChatRequest, ChatTurn, Match } from "./types";
 
 /** Shown if the model signals missing information without writing anything else. */
@@ -63,7 +64,12 @@ export async function* runChat(request: ChatRequest, deps: ChatDeps): AsyncGener
   const sources = [...new Set((matches ?? []).map((m) => `${m.title} › ${m.heading}`))];
   const system = buildSystemPrompt(deps.basicFacts, matches);
 
+  // Reply text passes three filters: the off-topic signal, the missing-information marker, then the leak guard.
+  const gate = createOffTopicGate(OFF_TOPIC_MARKER);
   const marker = createMarkerFilter(NO_INFO_MARKER);
+  const guard = createLeakGuard(PROTECTED_RULES, [deps.basicFacts, NO_INFO_REPLY, OFF_TOPIC_REPLY, ...(matches ?? []).map((m) => m.text)]);
+  const refused = () => gate.offTopic() || guard.leaked();
+  const filter = (text: string) => guard.push(marker.push(text));
   let shown = "";
   let writer: string | null = null;
 
@@ -82,19 +88,34 @@ export async function* runChat(request: ChatRequest, deps: ChatDeps): AsyncGener
     const replies = streamWithFallback(deps.models, (model) => deps.stream(model, system, messages, deps.signal));
     for await (const piece of replies) {
       writer = piece.model;
-      yield* show(marker.push(piece.text));
+      yield* show(filter(gate.push(piece.text)));
+      // Nothing more of this reply will be shown, so the model is stopped.
+      if (refused()) break;
     }
   } catch (error) {
     result.unanswered = marker.found();
+    // Text that was held back while it was being checked is still part of the partial reply,
+    // so it is shown and saved.
+    yield* show(guard.flush());
     if (deps.signal.aborted) return result;
     deps.logError("model", error);
     yield shown ? { type: "interrupted" } : { type: "unavailable", reason: "ai" };
     return result;
   }
 
-  yield* show(marker.flush());
-  result.unanswered = marker.found();
-  if (!shown) yield* show(NO_INFO_REPLY);
+  if (!refused()) {
+    yield* show(filter(gate.flush()));
+    yield* show(guard.push(marker.flush()));
+    yield* show(guard.flush());
+  }
+  if (refused()) {
+    // The searched sections are not listed under a refusal.
+    if (!shown) sources.length = 0;
+    yield* show(shown ? `\n\n${OFF_TOPIC_REPLY}` : OFF_TOPIC_REPLY);
+  } else {
+    result.unanswered = marker.found();
+    if (!shown) yield* show(NO_INFO_REPLY);
+  }
   yield { type: "done" };
   return result;
 }

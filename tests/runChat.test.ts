@@ -46,11 +46,15 @@ async function run(chat: ChatRequest, deps: ChatDeps) {
   return { events, text, types: events.map((e) => e.type), result: step.value as ChatResult };
 }
 
+/** The leak guard can split text differently, so neighbouring events of one type count once. */
+const inOrder = (types: string[]) => types.filter((type, i) => type !== types[i - 1]);
+
 describe("runChat", () => {
   it("streams a reply with unique sources first and done last", async () => {
     const { events, types, result } = await run(request("What is it?"), fakeDeps({ main: ["It ", "works."] }));
 
-    expect(types).toEqual(["sources", "text", "text", "done"]);
+    expect(inOrder(types)).toEqual(["sources", "text", "done"]);
+    expect(events.map((e) => (e.type === "text" ? e.text : "")).join("")).toBe("It works.");
     expect(events[0]).toEqual({ type: "sources", sources: ["Doc › One", "Doc › Two"] });
     expect(result).toEqual({
       question: "What is it?",
@@ -133,9 +137,10 @@ describe("runChat", () => {
   it("reports an interruption after some text, keeping it and not switching models", async () => {
     const deps = fakeDeps({ main: ["Partial reply", new Error("broke")], backup: ["no"] });
 
-    const { types, result } = await run(request("Hi"), deps);
+    const { types, text, result } = await run(request("Hi"), deps);
 
-    expect(types).toEqual(["sources", "text", "interrupted"]);
+    expect(inOrder(types)).toEqual(["sources", "text", "interrupted"]);
+    expect(text).toBe("Partial reply");
     expect(result).toMatchObject({ answer: "Partial reply", model: "main" });
     expect(deps.stream).toHaveBeenCalledTimes(1);
   });
