@@ -20,7 +20,7 @@ At Basofa Consulting, Mohammed worked on the D365 B2B Commerce AI Assistant, the
 Mohammed's GenAI work in these projects includes:
 
 - Grounded Brain AI Notebook: retrieval with citations (RAG), vector search, MCP and the OpenAI Agents SDK.
-- D365 B2B Commerce AI Assistant: Azure OpenAI and the OpenAI Agents SDK, with about 30 tools, a router model, and also available as an MCP server.
+- D365 B2B Commerce AI Assistant: Azure OpenAI and the OpenAI Agents SDK, with about 30 tools, a router model, confirmation before changing the cart, and also available as an MCP server.
 - D365 B2B Storefront: a streaming chat assistant, and a configurator assistant using intent parsing and Azure AI Search.
 - Agent SDK Built From Scratch: a reasoning loop, validated tools, agent handoffs and guardrails.
 
