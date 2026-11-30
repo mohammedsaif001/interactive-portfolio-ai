@@ -1,16 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { MessageCircle, RotateCcw, Send, Sparkles, User, X } from "lucide-react";
 import { profile } from "@/constants";
 import { DoodleAvatar } from "@/components/ui/DoodleAvatar";
+import { LeadCard } from "@/components/chat/LeadCard";
+import { LeadForm } from "@/components/chat/LeadForm";
+import { Sources } from "@/components/chat/Sources";
 import { useChat, type ChatNotice } from "@/components/chat/useChat";
+import { emptyLead, showLeadCard } from "@/lib/assistant/clientLead";
 import { MAX_MESSAGE_CHARS } from "@/lib/assistant/config";
 import { followTarget } from "@/lib/assistant/reveal";
-import { chatGreeting, chatInterrupted, chatNetworkError, chatStatus, chatTooLong, chatUnavailable, suggestedPrompts } from "@/constants/chat";
+import { chatGreeting, chatInterrupted, chatNetworkError, chatStatus, chatTooLong, chatUnavailable, getInTouch, privacyNotice, suggestedPrompts } from "@/constants/chat";
 
 type Role = "user" | "assistant";
+
+/** Remembers, for this visit, that the contact card should stay away. */
+const CARD_HIDDEN_KEY = "chat-lead-card-hidden";
 
 /** Small round avatar beside each message: the sketch for the assistant, a person glyph for the visitor. */
 function ChatAvatar({ role }: { role: Role }) {
@@ -83,13 +91,36 @@ function Notice({ notice, onRetry }: { notice: ChatNotice; onRetry: () => void }
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const { messages, input, setInput, busy, notice, send, retry } = useChat();
+  const { messages, input, setInput, busy, notice, answers, send, retry } = useChat();
+  const [view, setView] = useState<"chat" | "form">("chat");
+  const [lead, setLead] = useState(emptyLead);
+  const [cardHidden, setCardHidden] = useState(false);
+
+  // Read after the first render, because the server has no sessionStorage.
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (sessionStorage.getItem(CARD_HIDDEN_KEY)) setCardHidden(true);
+    } catch {
+      // Storage is blocked, so the choice lasts only until the page is reloaded.
+    }
+  }, []);
+
+  const hideCard = () => {
+    setCardHidden(true);
+    try {
+      sessionStorage.setItem(CARD_HIDDEN_KEY, "1");
+    } catch {
+      // As above.
+    }
+  };
+  const cardShown = !notice && showLeadCard({ answers, hidden: cardHidden });
   const logRef = useRef<HTMLDivElement>(null);
   // Whether the conversation moves by itself as a reply grows. Scrolling by hand turns it off.
   const following = useRef(true);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   // The greeting is only for show: it is never sent to the assistant.
-  const shown: { role: Role; text: string; time: string }[] = [
+  const shown: { role: Role; text: string; time: string; sources?: string[] }[] = [
     { role: "assistant", text: chatGreeting(profile.name.split(" ")[0]), time: "" },
     ...messages,
   ];
@@ -113,7 +144,8 @@ export function ChatWidget() {
     const reply = log.querySelector("[data-latest-reply]");
     const replyTop = reply ? reply.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop : null;
     log.scrollTop = followTarget(bottom, replyTop);
-  }, [messages, busy, notice, open]);
+    // cardShown is here because the card takes room from the message list when it appears.
+  }, [messages, busy, notice, open, view, cardShown]);
 
   const stopFollowing = () => {
     following.current = false;
@@ -126,12 +158,12 @@ export function ChatWidget() {
     box.style.height = "auto";
     // The extra 4px is the top and bottom border.
     box.style.height = `${Math.min(box.scrollHeight + 4, 128)}px`;
-  }, [input, open]);
+  }, [input, open, view]);
 
   // Keep the cursor in the box on desktop (not on phones, where it would pop the keyboard up).
   useEffect(() => {
     if (open && !window.matchMedia("(max-width: 639px)").matches) inputRef.current?.focus();
-  }, [open, busy]);
+  }, [open, busy, view]);
 
   // While the chat is open: Escape closes it, and on a phone the page behind it stops scrolling.
   useEffect(() => {
@@ -196,6 +228,10 @@ export function ChatWidget() {
             </button>
           </header>
 
+          {view === "form" ? (
+            <LeadForm fields={lead} onChange={setLead} onSent={() => { hideCard(); setLead(emptyLead); }} onBack={() => setView("chat")} />
+          ) : (
+          <>
           <div ref={logRef} onWheel={stopFollowing} onTouchMove={stopFollowing} onPointerDown={stopFollowing} onKeyDown={stopFollowing} className="flex-1 space-y-4 overflow-y-auto bg-[radial-gradient(color-mix(in_srgb,var(--ink)_16%,transparent)_0.8px,transparent_0.8px)] [background-size:16px_16px] bg-fixed p-4" role="log" aria-live="polite" aria-label="Conversation" aria-busy={busy}>
             {shown.map((m, i) => {
               const user = m.role === "user";
@@ -221,6 +257,7 @@ export function ChatWidget() {
                       <span className="sr-only">{user ? "You said, " : "Reply, "}</span>
                       {user ? "You" : "AI assistant"}{m.time && ` · ${m.time}`}
                     </span>
+                    {m.sources && m.sources.length > 0 && <Sources sources={m.sources} />}
                   </div>
                 </motion.div>
               );
@@ -243,6 +280,9 @@ export function ChatWidget() {
             )}
           </div>
 
+          {/* It stays while the next reply is written, so the messages do not jump each time. */}
+          {cardShown && <LeadCard onAccept={() => setView("form")} onDismiss={hideCard} />}
+
           <form onSubmit={onSubmit} className="flex items-end gap-2 border-t-2 border-ink bg-card p-3">
             {/* No maxLength: it would cut a pasted message without saying so. */}
             <textarea
@@ -259,6 +299,27 @@ export function ChatWidget() {
               <Send size={16} aria-hidden />
             </button>
           </form>
+          </>
+          )}
+          <p className="border-t-2 border-ink bg-card px-3 py-1.5 text-[11px] leading-snug text-muted">
+            {view === "chat" && (
+              <>
+                <button type="button" onClick={() => setView("form")} className="font-bold text-ink underline">
+                  {getInTouch}
+                </button>
+                {" · "}
+              </>
+            )}
+            {privacyNotice}{" "}
+            {/* A new tab, so that reading it does not end the chat. */}
+            <Link href="/chat-privacy" target="_blank" className="font-bold text-ink underline">
+              Privacy<span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+            {" · "}
+            <Link href="/how-it-works" target="_blank" className="font-bold text-ink underline">
+              How this works<span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+          </p>
         </motion.section>
       )}
 
