@@ -54,7 +54,7 @@ export async function* readChatEvents(body: ReadableStream<Uint8Array>): AsyncGe
 export async function sendChat(
   request: ChatRequest,
   onText: (text: string) => void,
-  options: { fetch?: typeof fetch; signal?: AbortSignal } = {},
+  options: { fetch?: typeof fetch; signal?: AbortSignal; onSources?: (sources: string[]) => void } = {},
 ): Promise<SendOutcome> {
   let received = false;
   let outcome: SendOutcome | undefined;
@@ -73,7 +73,9 @@ export async function sendChat(
 
     // The stream is read to its end, even after the last event, so that the request is not aborted.
     for await (const event of readChatEvents(response.body)) {
-      if (event.type === "text") {
+      if (event.type === "sources") {
+        options.onSources?.(event.sources);
+      } else if (event.type === "text") {
         received = true;
         onText(event.text);
       } else if (event.type === "done") {

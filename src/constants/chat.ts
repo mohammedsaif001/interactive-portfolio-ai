@@ -16,6 +16,36 @@ export const chatGreeting = (firstName: string) =>
 // Status line in the chat header, next to the status dot.
 export const chatStatus = "AI assistant · it can make mistakes";
 
+// Heading of the collapsed list under a reply.
+export const searchedLabel = "Information searched";
+
+// The contact option under the chat, and the card shown after a few answers.
+export const getInTouch = "Get in touch";
+export const privacyNotice = "If you share your details, Mohammed will use them to connect with you about opportunities.";
+export const leadCard = {
+  title: "Hiring for a role?",
+  text: "Leave your email and Mohammed will get back to you.",
+  accept: "Leave my details",
+  dismiss: "Not now",
+};
+
+// The contact form.
+export const leadForm = {
+  title: "Get in touch",
+  consent: "By sending, you agree that Mohammed may use these details to contact you about opportunities.",
+  send: "Send",
+  sending: "Sending…",
+  back: "Back to chat",
+  sentTitle: "Thank you",
+  sentText: "Your details were sent to Mohammed.",
+  messageTooLong: (max: number) => `Please keep the message to ${max.toLocaleString("en")} characters.`,
+  errors: {
+    invalid: "Please check your name and email address, and that no field is too long.",
+    limit: "The form has reached its limit for now. Please email Mohammed instead.",
+    failed: "Your details could not be sent. Please try again, or email Mohammed.",
+  },
+};
+
 // Notices under the conversation when a reply can't be completed. An email link follows the unavailable ones.
 export const chatUnavailable: Record<UnavailableReason, string> = {
   limit: "The chat has reached its usage limit for now. Please try again later, or email Mohammed.",

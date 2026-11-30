@@ -100,6 +100,17 @@ describe("sendChat", () => {
     expect(JSON.parse(init.body as string)).toEqual({ ...meta, messages: turns });
   });
 
+  it("passes on the searched sections, apart from the reply text", async () => {
+    const onSources = vi.fn();
+    const body = byteStream(lines({ type: "sources", sources: ["Doc › One", "Doc › Two"] }, { type: "text", text: "Hi" }, { type: "done" }), 9);
+    let text = "";
+
+    await sendChat({ ...meta, messages: turns }, (piece) => (text += piece), { fetch: reply(body), onSources });
+
+    expect(onSources).toHaveBeenCalledExactlyOnceWith(["Doc › One", "Doc › Two"]);
+    expect(text).toBe("Hi");
+  });
+
   it("lets a finished stream close by itself instead of aborting the request", async () => {
     const cancel = vi.fn();
     const pieces = [lines({ type: "text", text: "Hi" }, { type: "done" })];
