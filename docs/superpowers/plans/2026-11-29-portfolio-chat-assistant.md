@@ -1,4 +1,4 @@
-| [x] | T16 | [x] | T15 | [x] | T13 | [x] | T14 | [x] | T12 | [x] | T11 | [x] | T10 # Portfolio chat assistant: task plan
+# Portfolio chat assistant: task plan
 
 **Design:** [portfolio-chat-assistant-design.md](../specs/2026-11-29-portfolio-chat-assistant-design.md)
 
@@ -37,21 +37,21 @@ Ask for one task at a time, for example: "Do T9."
 | [x] | T7 Basic facts | Both | T5 |
 | [x] | T8 First knowledge documents | Both | T7 |
 | [x] | T9 Chunking | Agent | T5 |
-| [ ] | T10 Embeddings and indexing | Agent | T6, T8, T9 |
-| [ ] | T11 Retrieval | Agent | T10 |
-| [ ] | T12 Prompt rules | Agent | T7, T9 |
-| [ ] | T13 Model client and backup | Agent | T5, T6 |
-| [ ] | T14 Input checks and masking | Agent | T5 |
-| [ ] | T15 Chat API | Agent | T11–T14 |
-| [ ] | T16 Streaming chat widget | Agent | T15 |
-| [ ] | T17 Database tables | Agent | T6 |
-| [ ] | T18 Usage limits and region check | Agent | T15, T17 |
-| [ ] | T19 Chat logs | Agent | T15, T16, T17 |
-| [ ] | T20 Lead API and email alert | Agent | T14, T17, T18 |
+| [x] | T10 Embeddings and indexing | Agent | T6, T8, T9 |
+| [x] | T11 Retrieval | Agent | T10 |
+| [x] | T12 Prompt rules | Agent | T7, T9 |
+| [x] | T13 Model client and backup | Agent | T5, T6 |
+| [x] | T14 Input checks and masking | Agent | T5 |
+| [x] | T15 Chat API | Agent | T11–T14 |
+| [x] | T16 Streaming chat widget | Agent | T15 |
+| [x] | T17 Database tables | Agent | T6 |
+| [x] | T18 Usage limits and region check | Agent | T15, T17 |
+| [x] | T19 Chat logs | Agent | T15, T16, T17 |
+| [x] | T20 Lead API and email alert | Agent | T14, T17, T18 |
 | [ ] | T21 Lead card, form and privacy note | Agent | T16, T19, T20 |
 | [ ] | T22 Retrieval and answer tests | Both | T15 |
 | [ ] | T23 Content interview and reindex | Both | T10 (T22 helps find gaps) |
-| [ ] | T24 Show sources | Agent | T16 |
+| [x] | T24 Show sources | Agent | T16 |
 | [ ] | T25 "How this works" page | Agent | T15–T21, T24 |
 | [ ] | T26 RAG comparison | Agent | T22, T23 |
 | [ ] | T27 Pre-launch setup | Both | T1–T23 |
@@ -333,6 +333,8 @@ None of these may start with `NEXT_PUBLIC_`.
 - [x] For interview, availability or salary questions: answer first, then mention the "Get in touch" link.
 - [x] Joining: say he is able to join immediately, and ask the visitor to get in touch with him directly about how soon. For relocation, share what he is open to, don’t say yes or no to a permanent move, and point to him directly. Don’t lead with what he can’t do. State no joining date, notice period or length of GenAI experience; answer diplomatically and suggest contacting or emailing him.
 
+**Added 30 November 2026 (guardrails):** the assistant only handles requests about Mohammed (design section 5). `OFF_TOPIC_MARKER = "[[OFF_TOPIC]]"` is replaced in code by a fixed refusal, and `src/lib/assistant/guard.ts` cuts off a reply that copies the instructions. This replaces the earlier rule allowing short general technical answers. Tests: `tests/guard.test.ts`.
+
 **Done when:** tests cover the `null`, empty and filled cases.
 
 ### T13 Model client and backup (Agent)
@@ -434,7 +436,7 @@ None of these may start with `NEXT_PUBLIC_`.
 | `leads` | `id`, `name`, `email`, `phone`, `company`, `role`, `message`, `ref`, `chat_id` (plain value, may be empty), `consented_at`, `alert_status`, `created_at` |
 | `usage` | `visitor_key`, `window_start`, `count`, primary key on the first two |
 
-- [ ] Make setup safe to run more than once. It must not drop data.
+- [x] Make setup safe to run more than once. It must not drop data.
 
 **Done when:** `npm run db:setup` succeeds twice and the four tables appear in Neon.
 
@@ -444,13 +446,13 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** create `src/lib/assistant/limits.ts`, `src/lib/assistant/region.ts`, `src/lib/server/usage.ts`, `tests/limits.test.ts`, `tests/region.test.ts`; modify the chat route.
 
-- [ ] Propose per-visitor hourly and all-visitor daily limits, leaving quota for a backup, embeddings and testing. Get approval.
-- [ ] Hash the IP with `VISITOR_HASH_SECRET` (HMAC). Never store the raw IP. Confirm which Vercel header gives the visitor's IP.
-- [ ] Increase counters in one atomic SQL statement.
-- [ ] Check the visitor first, so a blocked visitor doesn't use up the daily total.
-- [ ] Over the limit: `unavailable` with `limit`. Database check fails: `paused`. No Gemini or Pinecone calls in either case.
-- [ ] **Region:** unless `PAID_GEMINI=true`, return `unavailable` with `region` for EEA countries, Switzerland and the UK, using Vercel's country header. Run this before any AI call or chat log. Check the country list against an official source. Allow a missing header during local development. In production, treat a missing country as restricted.
-- [ ] Show a polite message with contact options.
+- [x] Propose per-visitor hourly and all-visitor daily limits, leaving quota for a backup, embeddings and testing. Get approval.
+- [x] Hash the IP with `VISITOR_HASH_SECRET` (HMAC). Never store the raw IP. Confirm which Vercel header gives the visitor's IP.
+- [x] Increase counters in one atomic SQL statement.
+- [x] Check the visitor first, so a blocked visitor doesn't use up the daily total.
+- [x] Over the limit: `unavailable` with `limit`. Database check fails: `paused`. No Gemini or Pinecone calls in either case.
+- [x] **Region:** unless `PAID_GEMINI=true`, return `unavailable` with `region` for EEA countries, Switzerland and the UK, using Vercel's country header. Run this before any AI call or chat log. Check the country list against an official source. Allow a missing header during local development. In production, treat a missing country as restricted.
+- [x] Show a polite message with contact options.
 
 **Done when:** tests prove each case makes no AI calls, and a temporary low limit blocks the chat locally.
 
@@ -462,10 +464,10 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** create `src/lib/server/chatStore.ts`, `tests/chatLogging.test.ts`; modify the chat route.
 
-- [ ] Save after the response with `after()`, including partial answers.
-- [ ] Save the masked question, answer, model, chunk IDs and unanswered flag.
-- [ ] Save `ref`, country and city once, when the chat is created. Decode the city header safely.
-- [ ] A save failure is logged on the server without message text, and never affects the reply.
+- [x] Save after the response with `after()`, including partial answers.
+- [x] Save the masked question, answer, model, chunk IDs and unanswered flag.
+- [x] Save `ref`, country and city once, when the chat is created. Decode the city header safely.
+- [x] A save failure is logged on the server without message text, and never affects the reply.
 
 **Done when:** a local chat appears in Neon with a typed email address masked, and a forced save failure still gives a reply.
 
@@ -475,13 +477,13 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** create `src/lib/assistant/submitLead.ts`, `tests/submitLead.test.ts`, `src/lib/server/leads.ts`, `src/lib/server/email.ts`, `src/app/api/leads/route.ts`.
 
-- [ ] Order: validate, check the form's rate limit, save, send the alert, update `alert_status`.
-- [ ] Limit each visitor to 5 an hour, and all visitors to 50 a day to protect email quota.
-- [ ] Spam: report success without saving or sending.
-- [ ] Save fails: return an error that includes your email address.
-- [ ] Email fails after saving: report success and record the failure. Check how the Resend SDK reports errors; don't assume it throws.
-- [ ] Plain text email from `onboarding@resend.dev` to `LEAD_ALERT_TO`, with reply-to set to the visitor. Include all fields, `ref` and chat ID.
-- [ ] The form never calls Gemini or Pinecone, and works in restricted regions.
+- [x] Order: validate, check the form's rate limit, save, send the alert, update `alert_status`.
+- [x] Limit each visitor to 5 an hour, and all visitors to 50 a day to protect email quota.
+- [x] Spam: report success without saving or sending.
+- [x] Save fails: return an error that includes your email address.
+- [x] Email fails after saving: report success and record the failure. Check how the Resend SDK reports errors; don't assume it throws.
+- [x] Plain text email from `onboarding@resend.dev` to `LEAD_ALERT_TO`, with reply-to set to the visitor. Include all fields, `ref` and chat ID.
+- [x] The form never calls Gemini or Pinecone, and works in restricted regions.
 
 **Done when:** tests cover each rule, and a local test submission appears in Neon and your inbox (check spam too).
 
@@ -555,8 +557,8 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** modify `useChat.ts` and `ChatWidget.tsx`.
 
-- [ ] Add a collapsed list under answers using the `sources` event.
-- [ ] Label it "Information searched". These are retrieved sections, not proof that each one was used or that the answer is right.
+- [x] Add a collapsed list under answers using the `sources` event.
+- [x] Label it "Information searched". These are retrieved sections, not proof that each one was used or that the answer is right.
 
 **Done when:** it works on phone and desktop, and is hidden when there are no sources.
 
