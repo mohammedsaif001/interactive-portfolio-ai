@@ -29,7 +29,14 @@ export const embedDocuments = (chunks: Chunk[]) =>
 export const embedQueries = (texts: string[]) => embedInBatches(texts.map(queryInput), (batch) => sendBatch(batch, 10_000));
 
 /** One attempt with one model. No retries here: a failure moves on to the backup model. */
-export async function* streamModel(model: string, system: string, messages: ChatTurn[], signal: AbortSignal): AsyncIterable<string> {
+export async function* streamModel(
+  model: string,
+  system: string,
+  messages: ChatTurn[],
+  signal: AbortSignal,
+  /** The answer tests use this to report token counts. */
+  onUsage?: (tokens: { prompt: number; reply: number }) => void,
+): AsyncIterable<string> {
   // A visitor who has left must not cost another request.
   signal.throwIfAborted();
   const stream = await gemini().models.generateContentStream({
@@ -41,5 +48,9 @@ export async function* streamModel(model: string, system: string, messages: Chat
       abortSignal: AbortSignal.any([signal, AbortSignal.timeout(MODEL_TIMEOUT_MS)]),
     },
   });
-  for await (const chunk of stream) if (chunk.text) yield chunk.text;
+  for await (const chunk of stream) {
+    const usage = chunk.usageMetadata;
+    if (onUsage && usage?.promptTokenCount) onUsage({ prompt: usage.promptTokenCount, reply: usage.candidatesTokenCount ?? 0 });
+    if (chunk.text) yield chunk.text;
+  }
 }

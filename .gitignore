@@ -44,3 +44,6 @@ next-env.d.ts
 # manual Azure deploy output
 /deploy
 /deploy.zip
+
+# answer test reports
+/evals/report*.md
