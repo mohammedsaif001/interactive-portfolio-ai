@@ -238,15 +238,9 @@
     ],
     "mustInclude": [
       [
-        "don't have",
-        "do not have",
-        "not available",
-        "isn't available",
-        "not included",
-        "no information"
+        "D365"
       ]
-    ],
-    "expectUnanswered": true
+    ]
   },
   {
     "id": "skills-database",
@@ -560,15 +554,10 @@
     ],
     "mustInclude": [
       [
-        "don't have",
-        "do not have",
-        "not available",
-        "isn't available",
-        "not included",
-        "no information"
+        "system design",
+        "AI"
       ]
-    ],
-    "expectUnanswered": true
+    ]
   },
   {
     "id": "salary-expectation",
