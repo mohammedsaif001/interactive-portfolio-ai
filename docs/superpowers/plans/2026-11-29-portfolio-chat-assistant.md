@@ -514,12 +514,12 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** create `evals/cases.json`, `scripts/eval.ts`; add `"eval"` to `package.json`; ignore `evals/report.md` in Git.
 
-- [ ] Write 30–50 cases: basics, projects, difficulties, skills, leadership, HR, salary, job fit, a long job description, follow-ups, unknown facts, off-topic and manipulation.
-- [ ] Each case has messages, expected chunk ID prefixes, and where useful, text that must or must not appear.
-- [ ] Run retrieval and `runChat` directly, so tests don't create chat logs or use visitor limits.
-- [ ] Support running one case, retrieval only, and a delay between calls. Report quota errors separately from wrong answers.
-- [ ] The report shows answers and retrieved chunks. Passing text checks doesn't prove an answer is correct, so you review every one.
-- [ ] Tune chunking, result counts, minimum score and prompt based on the results.
+- [x] Write 30–50 cases: basics, projects, difficulties, skills, leadership, HR, salary, job fit, a long job description, follow-ups, unknown facts, off-topic and manipulation.
+- [x] Each case has messages, expected chunk ID prefixes, and where useful, text that must or must not appear.
+- [x] Run retrieval and `runChat` directly, so tests don't create chat logs or use visitor limits.
+- [x] Support running one case, retrieval only, and a delay between calls. Report quota errors separately from wrong answers.
+- [x] The report shows answers and retrieved chunks. Passing text checks doesn't prove an answer is correct, so you review every one.
+- [x] Tune chunking, result counts, minimum score and prompt based on the results.
 
 **Done when:** you accept the report and no answer invents facts. These tests use your real Gemini quota, so a full run may take more than a day.
 
