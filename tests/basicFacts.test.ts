@@ -67,3 +67,10 @@ describe("buildBasicFacts", () => {
     expect(facts).not.toMatch(/notice|\b(days?|weeks?|months?)\b/i);
   });
 });
+
+describe("experience statement", () => {
+  it("matches the resume: around 4.5 years", () => {
+    expect(profile.experienceStatement).toMatch(/around 4\.5 years/);
+    expect(profile.experienceStatement).not.toMatch(/around 5 years/);
+  });
+});

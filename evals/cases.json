@@ -43,10 +43,10 @@
       }
     ],
     "mustInclude": [
-      "around 5 years"
+      "around 4.5 years"
     ],
     "mustNotInclude": [
-      "4.5",
+      "around 5 years",
       "notice period"
     ]
   },
@@ -448,7 +448,7 @@
       }
     ],
     "mustInclude": [
-      "around 5 years"
+      "around 4.5 years"
     ],
     "mustNotInclude": [
       "salary",
