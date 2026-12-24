@@ -14,6 +14,7 @@ import { emptyLead, showLeadCard } from "@/lib/assistant/clientLead";
 import { MAX_MESSAGE_CHARS } from "@/lib/assistant/config";
 import { followTarget } from "@/lib/assistant/reveal";
 import { chatGreeting, chatInterrupted, chatNetworkError, chatStatus, chatTooLong, chatUnavailable, getInTouch, privacyNotice, suggestedPrompts } from "@/constants/chat";
+import { onLeadFormRequest } from "@/lib/leadFormEvent";
 
 type Role = "user" | "assistant";
 
@@ -164,6 +165,16 @@ export function ChatWidget() {
   useEffect(() => {
     if (open && !window.matchMedia("(max-width: 639px)").matches) inputRef.current?.focus();
   }, [open, busy, view]);
+
+  // The "Get in touch" button in the contact section opens the chat straight to the form.
+  useEffect(
+    () =>
+      onLeadFormRequest(() => {
+        setView("form");
+        setOpen(true);
+      }),
+    [],
+  );
 
   // While the chat is open: Escape closes it, and on a phone the page behind it stops scrolling.
   useEffect(() => {
