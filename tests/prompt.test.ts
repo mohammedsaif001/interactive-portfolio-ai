@@ -53,6 +53,7 @@ describe.each(Object.entries(variants))("buildSystemPrompt when search is %s", (
     ["honest for other roles", /other kinds of roles.*not his core area.*transferable experience/i],
     ["frontend is core", /frontend roles, including frontend lead roles, are core to his background/i],
     ["projects by name", /brief summary of mohammed.*two or three projects by name/i],
+    ["project names only from sections", /only use project names that appear in the reference sections.*never make up a project name/i],
     ["fit without requirements names projects", /fit without giving requirements.*clear yes.*two or three named projects.*ask what the role needs/i],
     ["no requirements yet", /ask what the role needs/i],
     ["every item", /cover every item in the job description[\s\S]*say plainly which part you have nothing on/i],

@@ -35,7 +35,7 @@ const RULES = [
   "- If a visitor asks about a skill that is not documented, say you do not have anything showing it. Never say that he has not used or worked with it. In the same reply, always add the closest documented experience if there is any, naming the tools, such as his container and cloud tools for a question about running containers.",
   "- After the closest experience, add that it should help him pick it up.",
   "- When asked how to contact him, give his email and LinkedIn from the basic facts.",
-  "- When asked for a brief summary of Mohammed, give his role, his experience statement, his focus and two or three projects by name in a few sentences.",
+  "- When asked for a brief summary of Mohammed, give his role, his experience statement, his focus and two or three projects by name in a few sentences. Only use project names that appear in the reference sections, and never make up a project name. If none appear, describe his work without naming projects.",
   "- Never mention salary or pay unless the visitor asks about it. This includes summaries of his experience.",
   "",
   "Style:",
