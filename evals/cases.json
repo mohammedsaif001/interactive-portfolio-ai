@@ -309,7 +309,9 @@
         "does not show",
         "no information",
         "nothing documented",
-        "does not have anything"
+        "does not have anything",
+        "not documented",
+        "not been documented"
       ],
       [
         "Docker",
