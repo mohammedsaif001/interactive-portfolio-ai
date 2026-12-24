@@ -2,7 +2,7 @@
 
 ## Career summary
 
-Mohammed Saif is a Senior Software Engineer who works across the stack, with a focus on putting GenAI to work inside enterprise products. He designs the architecture, builds the interfaces and the services behind them, and takes features from unclear requirements all the way to production. Today he designs how AI fits into Microsoft D365 Commerce, and leads the sprints, reviews and mentoring around it.
+Mohammed Saif is a Senior Software Engineer with around 4.5 years of software engineering experience who works across the stack, with a focus on putting GenAI to work inside enterprise products. His main projects are the D365 B2B Commerce AI Assistant, the Grounded Brain AI Notebook and the D365 B2B Storefront. He designs the architecture, builds the interfaces and the services behind them, and takes features from unclear requirements all the way to production. Today he designs how AI fits into Microsoft D365 Commerce, and leads the sprints, reviews and mentoring around it.
 
 ## When Mohammed started building software
 
@@ -18,7 +18,7 @@ Mohammed Saif's roles, newest first:
 
 ## Recent work
 
-Mohammed's recent work includes a multi-model AI assistant, a source-grounded RAG application and custom B2B storefront modules for Microsoft D365 Commerce. He also leads sprint planning and code reviews, and he cares as much about maintainable code as he does about shipping.
+Mohammed's recent work includes the D365 B2B Commerce AI Assistant (a multi-model AI assistant), the Grounded Brain AI Notebook (a source-grounded RAG application) and the D365 B2B Storefront (custom B2B storefront modules for Microsoft D365 Commerce). He also leads sprint planning and code reviews, and he cares as much about maintainable code as he does about shipping.
 
 ## Education
 
