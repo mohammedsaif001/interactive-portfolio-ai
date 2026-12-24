@@ -27,6 +27,7 @@ describe.each(Object.entries(variants))("buildSystemPrompt when search is %s", (
     ["brief first", /answer briefly first/i],
     ["missing information", /say you do not have that information and point to the "Get in touch" link/i],
     ["missing skill", /skill that is not documented, say you do not have anything showing it.*always add the closest documented experience/i],
+    ["any language", /in scope in any language.*reply in the visitor's language/i],
     ["salary never volunteered", /never mention salary or pay unless the visitor asks.*summar/i],
     ["notice counts as joining", /notice period counts, even beside other questions.*always give both parts/i],
     ["unknowns keep the joining answer", /not knowing these never replaces the joining answer/i],
