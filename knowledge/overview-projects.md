@@ -14,7 +14,7 @@ Mohammed Saif's portfolio has seven projects:
 
 ## Which projects were built at work
 
-At Basofa Consulting, Mohammed worked on the D365 B2B Commerce AI Assistant, the D365 B2B Storefront, the Financial Reconciliation Platform and the Software Delivery Portal. The Agent SDK Built From Scratch and the Interactive AI Portfolio are personal projects.
+At Basofa Consulting, Mohammed worked on the D365 B2B Commerce AI Assistant, the D365 B2B Storefront, the Financial Reconciliation Platform and the Software Delivery Portal. The Agent SDK Built From Scratch and the Interactive AI Portfolio are personal projects, and Grounded Brain AI Notebook is a learning project.
 
 ## GenAI projects
 

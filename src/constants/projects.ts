@@ -14,7 +14,7 @@ export const projects = [
     repo: "https://github.com/mohammedsaif001/grounded-brain-notebook-llm",
     live: "https://grounded-brain.imohdsaif.in",
     color: "yellow",
-    role: "Full-stack engineer · designed and built the backend, web interface and documentation",
+    role: "Learning project · built end to end to go deep on RAG: backend, web interface and documentation",
     problem: "People who study from many scattered sources, such as PDFs, articles and videos, struggle to ask questions across them and trust the answers. They need replies tied to their own material, plus a quick way to turn it into things to revise from.",
     approach:
       // paragraphs are separated by a blank line and rendered as separate paragraphs

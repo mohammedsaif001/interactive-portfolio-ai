@@ -10,7 +10,7 @@ People who study from many scattered sources, such as PDFs, articles and videos,
 
 ## Mohammed's role on Grounded Brain
 
-Mohammed Saif was the full-stack engineer on Grounded Brain. He designed and built the backend, web interface and documentation.
+Grounded Brain is a learning project that Mohammed Saif built end to end to go deep on RAG. He built the backend, web interface and documentation himself.
 
 ## What Mohammed built in Grounded Brain
 
