@@ -22,8 +22,8 @@ In the D365 B2B Commerce AI Assistant, a request goes from the storefront chat t
 
 ## Reducing LLM cost in the D365 assistant
 
-To keep model calls lean in the D365 assistant, Mohammed trimmed prompts, merged tools and added prompt caching, then introduced a router model that picks only the tool groups each request needs. This lowered LLM cost per request.
+To keep model calls lean in the D365 assistant, Mohammed trimmed prompts, merged tools and added prompt caching, then introduced a router model that answers greetings and off-topic messages itself and picks only the tool groups each request needs. Measured on the assistant's eval suite, input tokens per model call fell by about 40% (from about 14,400 to about 8,400), 84 to 98% of input was served from the prompt cache, the cost of the same eval messages fell by 18 to 33%, and small talk and off-topic messages cost 63 to 69% less because they no longer reach the main model.
 
 ## Checking quality in the D365 assistant
 
-For the D365 assistant, evals with an LLM judge and cost logging verified each change, so that cost reductions were checked against answer quality.
+For the D365 assistant, evals with an LLM judge and cost logging verified each change, so that cost reductions were checked against answer quality. The latest eval run passed 176 of 180 cases (97.8%).
