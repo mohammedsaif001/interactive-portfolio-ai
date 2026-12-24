@@ -606,11 +606,11 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Needs:** T27.
 
-- [ ] **You:** ask for the commit, push and merge when ready. The agent does none of these without being asked.
-- [ ] **Agent:** after your approval, follow the repo's Vercel deployment flow.
-- [ ] **You:** act as the recruiter on phone (mobile data) and computer.
-- [ ] **Both:** check streaming, follow-ups, a job description, the form and email, a tagged link, saved logs and the privacy page.
-- [ ] **Agent:** check server logs for errors without copying visitor data into the chat.
+- [x] **You:** ask for the commit, push and merge when ready. The agent does none of these without being asked.
+- [x] **Agent:** after your approval, follow the repo's Vercel deployment flow.
+- [x] **You:** act as the recruiter on phone (mobile data) and computer.
+- [x] **Both:** check streaming, follow-ups, a job description, the form and email, a tagged link, saved logs and the privacy page.
+- [x] **Agent:** check server logs for errors without copying visitor data into the chat.
 
 **Done when:** you're happy with the live chat. If it misbehaves, use Vercel's rollback to the previous deployment.
 
