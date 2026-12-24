@@ -134,16 +134,20 @@ export function EntryScreen({ onExplore, onOverview, isDesktop, onReady }: Props
             <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.75 }} className={`${isDesktop ? "mt-9 sm:grid-cols-2" : "mt-0"} grid gap-5`}>
               <button ref={exploreRef} onClick={onExplore} className="text-left transition hover:-translate-y-1">
                 <Sketch fill="yellow" seed={91} className="p-5">
-                  <Compass size={28} aria-hidden />
-                  <p className="font-hand mt-2 text-3xl font-bold leading-none">{isDesktop ? "Explore the whiteboard" : "Continue on mobile"}</p>
+                  <div className="flex items-center gap-2">
+                    <Compass size={28} aria-hidden className="shrink-0" />
+                    <p className="font-hand text-3xl font-bold leading-none">{isDesktop ? "Explore the whiteboard" : "Continue on mobile"}</p>
+                  </div>
                   <p className="mt-1 text-sm">{isDesktop ? "Pan around my work, projects and skills." : "Scroll through my work, projects and skills."}</p>
                 </Sketch>
               </button>
               {isDesktop && (
                 <button onClick={onOverview} className="text-left transition hover:-translate-y-1">
                   <Sketch fill="green" seed={92} className="p-5">
-                    <LayoutList size={28} aria-hidden />
-                    <p className="font-hand mt-2 text-3xl font-bold leading-none">Quick overview</p>
+                    <div className="flex items-center gap-2">
+                      <LayoutList size={28} aria-hidden className="shrink-0" />
+                      <p className="font-hand text-3xl font-bold leading-none">Quick overview</p>
+                    </div>
                     <p className="mt-1 text-sm">Short on time? Everything on one simple page.</p>
                   </Sketch>
                 </button>

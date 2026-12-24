@@ -232,7 +232,7 @@ export function ChatWidget() {
             <LeadForm fields={lead} onChange={setLead} onSent={() => { hideCard(); setLead(emptyLead); }} onBack={() => setView("chat")} />
           ) : (
           <>
-          <div ref={logRef} onWheel={stopFollowing} onTouchMove={stopFollowing} onPointerDown={stopFollowing} onKeyDown={stopFollowing} className="flex-1 space-y-4 overflow-y-auto bg-[radial-gradient(color-mix(in_srgb,var(--ink)_16%,transparent)_0.8px,transparent_0.8px)] [background-size:16px_16px] bg-fixed p-4" role="log" aria-live="polite" aria-label="Conversation" aria-busy={busy}>
+          <div ref={logRef} onWheel={stopFollowing} onTouchMove={stopFollowing} onPointerDown={stopFollowing} onKeyDown={stopFollowing} className="flex-1 space-y-4 overflow-y-auto overflow-x-hidden bg-[radial-gradient(color-mix(in_srgb,var(--ink)_16%,transparent)_0.8px,transparent_0.8px)] [background-size:16px_16px] bg-fixed p-4" role="log" aria-live="polite" aria-label="Conversation" aria-busy={busy}>
             {shown.map((m, i) => {
               const user = m.role === "user";
               return (
@@ -247,7 +247,7 @@ export function ChatWidget() {
                   <ChatAvatar role={m.role} />
                   <div className={`flex min-w-0 max-w-[80%] flex-col ${user ? "items-end" : "items-start"}`}>
                     <p
-                      className={`whitespace-pre-line break-words rounded-2xl border-2 border-ink px-3 py-2 text-sm leading-relaxed ${
+                      className={`max-w-full whitespace-pre-line [overflow-wrap:anywhere] rounded-2xl border-2 border-ink px-3 py-2 text-sm leading-relaxed ${
                         user ? "rounded-br-sm bg-sky" : "rounded-bl-sm bg-card"
                       }`}
                     >
