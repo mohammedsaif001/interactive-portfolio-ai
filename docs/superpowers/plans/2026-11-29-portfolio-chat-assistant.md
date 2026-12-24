@@ -540,10 +540,10 @@ None of these may start with `NEXT_PUBLIC_`.
 | T23g | Frontend, backend, database, cloud and GenAI depth, and gaps |
 | T23h | HR: strengths, weaknesses, reason for switching, salary wording, relocation, notice period |
 
-- [ ] Agent asks one question at a time. For projects: problem, your own contribution, design choices, difficulties, results and what you'd change.
-- [ ] Agent writes only what you said and shows it for approval. No invented results or numbers.
-- [ ] Update the overview documents, run `npm run index:knowledge`, and run related tests.
-- [ ] Don't commit private notes or interview transcripts. `docs/content-interview.md` lists questions and status only, with no raw answers.
+- [x] Agent asks one question at a time. For projects: problem, your own contribution, design choices, difficulties, results and what you'd change.
+- [x] Agent writes only what you said and shows it for approval. No invented results or numbers.
+- [x] Update the overview documents, run `npm run index:knowledge`, and run related tests.
+- [x] Don't commit private notes or interview transcripts. `docs/content-interview.md` lists questions and status only, with no raw answers.
 
 **Done when:** every part is approved or deliberately skipped, and the index is up to date. **Third milestone.**
 
