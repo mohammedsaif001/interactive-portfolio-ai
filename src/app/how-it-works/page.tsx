@@ -84,6 +84,16 @@ export default function HowItWorksPage() {
           </p>
         </Section>
 
+        <Section title="Answers for recruiters">
+          <ul className={LIST}>
+            <li>It answers in the language the question was asked in.</li>
+            <li>
+              For a job description, it goes through each item and compares it with documented experience. Where something isn’t documented, it says so
+              and names the closest related experience.
+            </li>
+            <li>It never claims a skill or experience that isn’t documented.</li>
+          </ul>
+        </Section>
         <Section title="Limits and failures">
           <ul className={LIST}>
             <li>Each visitor and the site as a whole have usage limits. Visitors are counted using a keyed hash, not a stored IP address.</li>
