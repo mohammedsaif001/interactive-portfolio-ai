@@ -96,4 +96,20 @@ export const projects = [
       "Agents can hand tasks to one another along with the conversation history. Guardrails screen three points: input (prompt injection, PII masking, length limit), tool calls (destructive commands) and output (secret redaction). Also includes a fluent builder API, a logging interceptor and demos that run without an API key.",
     architecture: ["User input", "Input guardrails", "Model step loop", "Tool or handoff", "Output guardrails", "Final reply"],
   },
+  {
+    title: "Interactive AI Portfolio",
+    blurb: "This website: a hand-drawn whiteboard portfolio with a RAG chat assistant that answers recruiters' questions about me, a contact form and a resume builder.",
+    impact: "RAG assistant with guardrails, a backup model and answer tests",
+    tags: ["Next.js", "TypeScript", "RAG", "Vector Search", "PostgreSQL", "Guardrails"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Gemini API", "Pinecone", "Neon Postgres", "Resend", "Vercel", "RAG"],
+    repo: "https://github.com/mohammedsaif001/interactive-portfolio-ai",
+    live: "https://www.imohdsaif.in",
+    color: "green",
+    role: "Personal project · designed and built the site, the chat assistant and its tests",
+    problem: "Recruiters skim a resume in seconds and usually have follow-up questions that it cannot answer. A chat that answers from my own written information lets them ask about my experience, projects and fit for a role at any time.",
+    approach:
+      "My information is written as Markdown documents, split by heading, embedded with a Gemini embedding model and indexed in Pinecone. Each question is searched, and a Gemini model streams the reply from the sections found, with a backup model if the first one fails before sending any text.\n\n" +
+      "Guardrails run in code: a fixed reply for off-topic requests, a check that stops replies copying the instructions, masking of emails and phone numbers, and usage limits stored in Neon as a keyed hash. A contact form emails me through Resend, and a set of recruiter questions runs against the real search and model, with every answer read by hand.",
+    architecture: ["Question", "Masking and limits", "Pinecone search", "Gemini reply", "Reply guards", "Streamed answer"],
+  },
 ] satisfies Project[];
