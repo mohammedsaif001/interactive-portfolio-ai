@@ -33,3 +33,11 @@ Viniket Tawade, a former teammate at Nviera Technologies, wrote about Mohammed i
 ## Volunteer work feedback
 
 Himanshu Goenka, President and Founder of the Muskurahat Foundation, wrote in April 2022 about how Mohammed handled a fundraising campaign: "By implementing a continuous improvement strategy, he has made his work an example for his colleagues."
+
+## How Mohammed mentors teammates
+
+When mentoring, Mohammed Saif encourages teammates to look at a problem from more than one angle instead of only finishing the task. He works out approaches together with them rather than handing out instructions, and he asks what he can learn from them in return.
+
+## A hard moment: learning the D365 Commerce platform under pressure
+
+A hard moment for Mohammed was moving from Next.js work to the D365 Commerce React SDK, which works very differently from typical React: modules, extensions, definitions, the site builder, Finance and Operations, the Commerce Scale Unit and deployment. He was expected to be productive quickly as a React developer, so he learned the platform under deadline pressure. What he took from it: a familiar framework name does not mean a familiar architecture.
