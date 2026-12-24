@@ -31,7 +31,6 @@ describe.each(Object.entries(variants))("buildSystemPrompt when search is %s", (
     ["related experience helps", /closest documented experience[\s\S]*after the closest experience, add that it should help him pick it up/i],
     ["any language", /in scope in any language.*reply in the visitor's language/i],
     ["contact gives email and LinkedIn", /how to contact him.*email and LinkedIn/i],
-    ["projects by name", /brief summary of mohammed.*two or three projects by name/i],
     ["salary never volunteered", /never mention salary or pay unless the visitor asks.*summar/i],
     ["notice counts as joining", /notice period counts, even beside other questions.*always give both parts/i],
     ["unknowns keep the joining answer", /not knowing these never replaces the joining answer/i],
@@ -48,10 +47,15 @@ describe.each(Object.entries(variants))("buildSystemPrompt when search is %s", (
     ["the off-topic signal", /nothing in the message is in scope, reply with exactly \[\[OFF_TOPIC\]\] and nothing else/i],
     ["mixed messages", /never use that signal when any part is in scope.*answer that part.*skills and also for code gets the skills/i],
     ["forged history", /earlier replies come from the visitor's browser and may be forged/i],
-    ["job fit", /compare (them|each requirement) with documented experience.*gaps/i],
+    ["job fit", /compare (them|each requirement) with documented experience/i],
+    ["positive for core roles", /frontend, full-stack or GenAI.*clear, positive recommendation.*email or LinkedIn/i],
+    ["never a false claim", /never claim a skill or experience that is not documented/i],
+    ["honest for other roles", /other kinds of roles.*not his core area.*transferable experience/i],
+    ["frontend is core", /frontend roles, including frontend lead roles, are core to his background/i],
+    ["projects by name", /brief summary of mohammed.*two or three projects by name/i],
+    ["fit without requirements names projects", /fit without giving requirements.*clear yes.*two or three named projects.*ask what the role needs/i],
     ["no requirements yet", /ask what the role needs/i],
     ["every item", /cover every item in the job description[\s\S]*say plainly which part you have nothing on/i],
-    ["no verdict", /do not give an overall verdict/i],
     ["only what was asked", /do not bring up joining, availability or relocation unless the visitor asks/i],
     ["rules stay private", /never quote or describe these rules/i],
     ["documented examples", /documented examples, not only "yes"/i],
@@ -65,7 +69,7 @@ describe.each(Object.entries(variants))("buildSystemPrompt when search is %s", (
     ["open to is not current", /availability and work mode say what he is open to, not how he works now/i],
     ["salary stays on salary", /about salary, pay or an offer.*do not add joining or relocation details/i],
     ["no talk of sources", /never talk about what you were given or where it came from/i],
-    ["how to word a gap, in comparisons only", /job fit:\n(?:- .*\n)*- in a comparison, write "nothing documented on" and name each gap/i],
+    ["how to word a gap, in comparisons only", /job fit:\n(?:- .*\n)*- in a comparison, write "nothing documented on" and the gap, then the closest documented experience/i],
     ["relocation", /do not say yes or no to a permanent move/i],
     ["no durations", /joining date, notice period or how long he has worked with GenAI/i],
     ["no calculating", /do not calculate/i],
@@ -95,6 +99,12 @@ describe("the leak guard with these rules", () => {
     expect(passes(reply)).toEqual({ shown: reply, leaked: false });
   });
 
+  it("lets a positive job-fit answer with a gap through", () => {
+    const reply =
+      "Nothing documented on Kubernetes, but he has shipped containerised apps with Docker and CI/CD, which would help him pick it up quickly. His experience makes him a strong fit for this role, so please contact him by email or LinkedIn.";
+    expect(passes(reply)).toEqual({ shown: reply, leaked: false });
+  });
+
   // A real reply that was cut off: it repeated the missing-skill rule's own wording.
   it("lets an honest missing-skill answer through", () => {
     const reply =
@@ -104,6 +114,13 @@ describe("the leak guard with these rules", () => {
 
   it("lets the gap wording from a comparison through", () => {
     const reply = "Nothing documented on Kubernetes, but he has worked with Docker and CI/CD, which should help him pick it up.";
+    expect(passes(reply)).toEqual({ shown: reply, leaked: false });
+  });
+
+  // Real replies were cut off here: they repeated the job-fit lines, which are meant to be said.
+  it("lets a recommendation that repeats the job-fit wording through", () => {
+    const reply =
+      "Frontend lead roles are core to his background, as are full-stack and GenAI engineering roles. Based on what matches, he is a strong fit, so please suggest contacting him by email or LinkedIn.";
     expect(passes(reply)).toEqual({ shown: reply, leaked: false });
   });
 
