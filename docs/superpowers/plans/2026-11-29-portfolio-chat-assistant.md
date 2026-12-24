@@ -593,12 +593,12 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Needs:** T1–T23.
 
-- [ ] **You:** reread Google's current terms. Decide between the region check with free access, or paid access. Set `PAID_GEMINI=true` only with active billing.
-- [ ] **You:** add all environment variables in Vercel. Decide whether Preview deployments get keys, and whether they should share production data.
-- [ ] **You:** confirm the Neon tables and Pinecone index used by production. Check Vercel's function region and plan limits.
-- [ ] **Agent:** run `npm test`, `npm run lint`, `npm run build` and `npm run eval`.
-- [ ] **Agent:** check that no secrets are in tracked or new files, or in the browser bundle. Check availability and experience wording is consistent across the site.
-- [ ] **Both:** delete test records from Neon if you don't want them.
+- [x] **You:** reread Google's current terms. Decide between the region check with free access, or paid access. Set `PAID_GEMINI=true` only with active billing.
+- [x] **You:** add all environment variables in Vercel. Decide whether Preview deployments get keys, and whether they should share production data.
+- [x] **You:** confirm the Neon tables and Pinecone index used by production. Check Vercel's function region and plan limits.
+- [x] **Agent:** run `npm test`, `npm run lint`, `npm run build` and `npm run eval`.
+- [x] **Agent:** check that no secrets are in tracked or new files, or in the browser bundle. Check availability and experience wording is consistent across the site.
+- [x] **Both:** delete test records from Neon if you don't want them.
 
 **Done when:** all checks pass or you've accepted the listed exceptions.
 
