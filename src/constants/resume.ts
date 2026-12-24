@@ -38,7 +38,7 @@ export const resumeDefaults: ResumeData = {
       period: "Nov 2024 – Present",
       bullets: [
         "Architected a **D365 B2B Commerce AI assistant** on Azure OpenAI with **~30 tools** over live data, also an **MCP server**",
-        "**Lowered LLM cost per request** with a **router model** and prompt caching, with quality guarded by **LLM-as-judge evals**",
+        "Cut **tokens per call ~40%** via **prompt caching** and a **router model** that picks tool groups; **97.8% on 180 evals**",
         "Own a **B2B storefront on the D365 Commerce React SDK**: 6 custom modules plus an **Azure AI Search** product configurator",
         "Built the front end of an **ERP–PSP reconciliation** platform, with **real-time AI streaming over SignalR**",
         "**Lead a team of 5 engineers** through sprint planning, code reviews and mentoring",
