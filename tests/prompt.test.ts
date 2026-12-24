@@ -27,7 +27,11 @@ describe.each(Object.entries(variants))("buildSystemPrompt when search is %s", (
     ["brief first", /answer briefly first/i],
     ["missing information", /say you do not have that information and point to the "Get in touch" link/i],
     ["missing skill", /skill that is not documented, say you do not have anything showing it.*always add the closest documented experience/i],
+    ["never a flat no on a skill", /never say that he has not used or worked with it/i],
+    ["related experience helps", /closest documented experience[\s\S]*after the closest experience, add that it should help him pick it up/i],
     ["any language", /in scope in any language.*reply in the visitor's language/i],
+    ["contact gives email and LinkedIn", /how to contact him.*email and LinkedIn/i],
+    ["projects by name", /brief summary of mohammed.*two or three projects by name/i],
     ["salary never volunteered", /never mention salary or pay unless the visitor asks.*summar/i],
     ["notice counts as joining", /notice period counts, even beside other questions.*always give both parts/i],
     ["unknowns keep the joining answer", /not knowing these never replaces the joining answer/i],
@@ -88,6 +92,18 @@ describe("the leak guard with these rules", () => {
   // Also a real reply: all five tries copied the missing-information rule, and all were cut off after "I".
   it("lets an honest missing-information reply through", () => {
     const reply = "I do not have that information and suggest contacting Mohammed.";
+    expect(passes(reply)).toEqual({ shown: reply, leaked: false });
+  });
+
+  // A real reply that was cut off: it repeated the missing-skill rule's own wording.
+  it("lets an honest missing-skill answer through", () => {
+    const reply =
+      "Mohammed does not have anything showing Python. His closest documented experience is with TypeScript and JavaScript for backend services and full-stack development, and this experience would help him pick it up.";
+    expect(passes(reply)).toEqual({ shown: reply, leaked: false });
+  });
+
+  it("lets the gap wording from a comparison through", () => {
+    const reply = "Nothing documented on Kubernetes, but he has worked with Docker and CI/CD, which should help him pick it up.";
     expect(passes(reply)).toEqual({ shown: reply, leaked: false });
   });
 
