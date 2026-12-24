@@ -15,7 +15,7 @@ export type ResumeData = {
 };
 
 /** Name of the downloaded .docx / PDF (no extension). */
-export const resumeFileName = "Mohammed_Saif_Full_Stack_GenAI_Developer_5yrs";
+export const resumeFileName = "Mohammed_Saif_Senior_Software_Engineer";
 
 export const resumeDefaults: ResumeData = {
   name: basics.name,
@@ -29,7 +29,7 @@ export const resumeDefaults: ResumeData = {
     { label: "imohdsaif.in", href: "https://www.imohdsaif.in" },
   ],
   summary:
-    "Senior Software Engineer with around **4.5 years** of experience in full-stack development and **production GenAI**, using **React, Next.js, Node.js, Express.js and Azure OpenAI**. Built a **30-tool AI agent** exposed as an **MCP server** and a citation-grounded **RAG application**.",
+    "Senior Software Engineer with around **4.5 years** in full-stack development and **production GenAI**, using **React, Next.js, Node.js and Azure OpenAI**. Leads a team of 5 and built a **30-tool AI agent** and a **RAG app**.",
   experience: [
     {
       role: "Senior Software Engineer",
@@ -37,8 +37,8 @@ export const resumeDefaults: ResumeData = {
       location: "Bengaluru",
       period: "Nov 2024 – Present",
       bullets: [
-        "Architected an **AI assistant for D365 B2B Commerce** on Azure OpenAI, with **~30 tools** over live account, order and invoice data, also exposed as an **MCP server**",
-        "**Lowered LLM cost per request** with a **router model** and prompt caching, with quality guarded by **LLM-as-judge evals**",
+        "Architected a **D365 B2B Commerce AI assistant** on Azure OpenAI with **~30 tools** over live data, also an **MCP server**",
+        "Cut **tokens per call ~40%** via **prompt caching** and a **router model** that picks tool groups; **97.8% on 180 evals**",
         "Own a **B2B storefront on the D365 Commerce React SDK**: 6 custom modules plus an **Azure AI Search** product configurator",
         "Built the front end of an **ERP–PSP reconciliation** platform, with **real-time AI streaming over SignalR**",
         "**Lead a team of 5 engineers** through sprint planning, code reviews and mentoring",
@@ -70,9 +70,20 @@ export const resumeDefaults: ResumeData = {
         { label: "GitHub", href: "https://github.com/mohammedsaif001/grounded-brain-notebook-llm" },
       ],
       bullets: [
-        "**NotebookLM-style RAG app**: chat with PDFs, websites, YouTube videos and **GitHub repos**, with **inline citations** to the exact page or file",
-        "Generates **summaries, flashcards, quizzes, mind maps** and reports from your sources, plus an auto-built **repo wiki** with architecture diagrams",
-        "Express, PostgreSQL with Prisma, **Pinecone**, **Inngest** jobs, **Mem0** memory and **Langfuse** tracing, with tests and CI",
+        "**NotebookLM-style RAG app**: chat with PDFs, sites, YouTube and **GitHub repos**, with **inline citations** to the source",
+        "Generates **summaries, flashcards, quizzes, mind maps** and a **repo wiki** with architecture diagrams",
+        "Next.js, Express, Postgres/Prisma, **Pinecone**, **Inngest**, **Mem0**, **Langfuse**, tests and CI",
+      ],
+    },
+    {
+      name: "Interactive AI Portfolio",
+      links: [
+        { label: "imohdsaif.in", href: "https://www.imohdsaif.in" },
+        { label: "GitHub", href: "https://github.com/mohammedsaif001/interactive-portfolio-ai" },
+      ],
+      bullets: [
+        "**RAG recruiter assistant**: Gemini with a backup model, **Pinecone** search, **streaming** replies and evals",
+        "**Guardrails**: off-topic gate, prompt-leak protection, PII masking, and rate limits on **Neon Postgres**; Next.js on Vercel",
       ],
     },
     {
@@ -83,14 +94,14 @@ export const resumeDefaults: ResumeData = {
   ],
   // Top skills only, in this order: Frontend, Backend, GenAI, Cloud & Platforms.
   skills: [
-    { label: "Frontend", items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Material UI"] },
+    { label: "Frontend", items: ["JavaScript", "TypeScript", "React", "Next.js", "Redux Toolkit", "Tailwind CSS", "Material UI"] },
     { label: "Backend", items: ["Node.js", "Express", "PostgreSQL", "MongoDB", "Cosmos DB"] },
-    { label: "GenAI", items: ["Azure OpenAI", "OpenAI Agents SDK", "MCP", "RAG", "AI Agents", "LLM Evals"] },
+    { label: "GenAI", items: ["Azure OpenAI", "OpenAI Agents SDK", "MCP", "RAG", "Pinecone", "Azure AI Search", "LLM Evals"] },
     { label: "Cloud & Platforms", items: ["Microsoft Azure", "Azure DevOps", "Docker", "CI/CD", "Git", "GitHub", "D365 Commerce"] },
   ],
   education: {
     degree: "Bachelor of Technology, Computer Science and Engineering",
-    school: "Presidency University, Bengaluru",
+    school: "Presidency University, Bengaluru · CGPA 8.97",
     period: "2018 – 2022",
   },
 };

@@ -12,6 +12,12 @@ export const basics = {
   rotatingRoles: ["Full-stack engineer", "GenAI Engineer", "D365 eCommerce Developer"],
   location: "Bengaluru, India · Remote or hybrid",
   since: "2021", // first engineering work (TCS iON internship, Oct 2021); full-time roles start Jul 2022
+  // Used by the chat assistant (see lib/assistant/basicFacts.ts). The internship is not counted.
+  startedWorking: "July 2022",
+  experienceStatement: "Mohammed has around 4.5 years of software engineering experience.",
+  workMode:
+    "Open to remote work or hybrid work in Bengaluru. Can visit offices elsewhere in India when needed, and is open to opportunities abroad. For relocation details, please get in touch with Mohammed directly.",
+  joiningNote: "Mohammed is able to join immediately. To discuss how soon he can join, please get in touch with him directly.",
   recommendationsUrl: "https://www.linkedin.com/in/mohammedsaif001/details/recommendations/",
   // one-line pitch under the name
   tagline: "Full-stack engineer shipping GenAI into real enterprise products: tool-calling agents, MCP servers and the storefronts around them.",

@@ -10,7 +10,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Is Mohammed Saif available for immediate joining?",
-    a: `Yes. Mohammed Saif is a Senior Software Engineer open to immediate joining for full-stack and GenAI engineering roles, either remote or hybrid in Bangalore. Contact: ${profile.email}.`,
+    a: `Yes. Mohammed Saif is a Senior Software Engineer who is able to join immediately, and is open to full-stack and GenAI engineering roles, either remote or hybrid in Bangalore. To discuss how soon he can join, get in touch with him directly: ${profile.email}.`,
   },
   {
     q: "Where is Mohammed Saif based?",

@@ -1,4 +1,7 @@
-import { Download, Mail, Send, Smile } from "lucide-react";
+"use client";
+
+import { Download, Mail, MessageSquare, Send, Smile } from "lucide-react";
+import { requestLeadForm } from "@/lib/leadFormEvent";
 import { profile } from "@/constants";
 import { Sketch, SectionTitle } from "@/components/ui/Sketch";
 import { SocialLinks } from "./SocialLinks";
@@ -32,6 +35,13 @@ export function Contact({ hideTitle = false }: { hideTitle?: boolean }) {
       <p className="mb-5 text-[15px] font-semibold">{profile.resumeHref ? "Grab my resume, or drop me a line." : "Drop me a line, I reply fast."}</p>
       <div className="flex flex-wrap items-center gap-4">
         <ResumeButton />
+        <button
+          type="button"
+          onClick={() => requestLeadForm()}
+          className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-card px-5 py-3 font-bold shadow-[4px_4px_0_var(--shadow)] transition hover:-translate-y-0.5"
+        >
+          <MessageSquare size={18} aria-hidden /> Get in touch
+        </button>
         {/* the doodle hangs off this wrapper, so it stays pointed at the email button however the row wraps */}
         <div className="relative">
           <a
