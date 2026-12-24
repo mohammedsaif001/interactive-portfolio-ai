@@ -1,5 +1,8 @@
 # Mohammed Saif: skills overview
 
+## Tech stack summary
+Mohammed Saif's tech stack in short: React, Next.js and TypeScript on the frontend; Node.js and Express on the backend; GenAI with Azure OpenAI, the OpenAI Agents SDK, MCP, RAG and vector search; PostgreSQL, Azure Cosmos DB, MongoDB and Redis for data; and Microsoft Azure, Docker and CI/CD for cloud and delivery.
+
 ## Frontend skills
 
 Mohammed Saif's frontend skills are HTML5, CSS3, React, Next.js, Redux, Redux Toolkit, SWR, Tailwind CSS, SCSS, Material UI and shadcn/ui. With them he has built storefront modules and themes on the D365 Commerce React SDK, a reconciliation interface, and the cited-answer chat of an AI notebook.

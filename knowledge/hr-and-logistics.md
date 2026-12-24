@@ -20,4 +20,4 @@ Mohammed is open to opportunities abroad. For relocation details, please get in 
 
 ## How to contact Mohammed
 
-Email Mohammed at imohdsaif.ai@gmail.com, or connect with him on LinkedIn at https://www.linkedin.com/in/mohammedsaif001.
+Email Mohammed at imohdsaif.ai@gmail.com, or connect with him on LinkedIn at https://www.linkedin.com/in/mohammedsaif001. imohdsaif.ai@gmail.com is his personal email for job opportunities, not a work email at his employer. He does not share a phone number on this website, so email or LinkedIn is the best way to reach him.
