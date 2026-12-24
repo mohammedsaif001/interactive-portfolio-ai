@@ -27,3 +27,15 @@ To keep model calls lean in the D365 assistant, Mohammed trimmed prompts, merged
 ## Checking quality in the D365 assistant
 
 For the D365 assistant, evals with an LLM judge and cost logging verified each change, so that cost reductions were checked against answer quality. The latest eval run passed 176 of 180 cases (97.8%).
+
+## How the D365 assistant's router works
+
+In the D365 B2B Commerce AI Assistant, a small router model reads each new message with the last few messages. It answers greetings and off-topic messages itself, so they never reach the main model. For business questions, it picks which tool groups the main model gets, such as orders, products, cart or invoices. Follow-up messages keep the groups already loaded, and if the router fails or times out, every tool is loaded so the request still works.
+
+## How the D365 assistant's evals work
+
+The D365 assistant's eval suite has about 180 cases covering routing, small talk, off-topic and safety requests, accounts, invoices, orders, products, cart, bulk upload, documents, warranty and discounts. Tool calls are checked by code, text replies are graded by an LLM judge, and each run reports tokens and cost per category, so every change is checked for both quality and cost.
+
+## What Mohammed would improve next in the D365 assistant
+
+Next steps Mohammed noted for the D365 assistant are trying a cheaper router model and watching real traffic for routing mistakes.
