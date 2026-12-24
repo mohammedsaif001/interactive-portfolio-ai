@@ -568,8 +568,8 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** create `src/app/how-it-works/page.tsx`; add a link in the chat; update `src/app/sitemap.ts`.
 
-- [ ] Explain the real flow, the constants/RAG split, backup model, limits, masking and testing.
-- [ ] Describe only what is built. Don't show the system prompt, keys or limit values.
+- [x] Explain the real flow, the constants/RAG split, backup model, limits, masking and testing.
+- [x] Describe only what is built. Don't show the system prompt, keys or limit values.
 
 **Done when:** you approve the text and `npm run build` passes.
 
