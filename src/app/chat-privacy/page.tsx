@@ -28,6 +28,7 @@ export default function ChatPrivacyPage() {
         <header className="space-y-3">
           <h1 className="font-hand text-5xl font-bold">Chat privacy</h1>
           <p>This note covers the “Ask me anything” chat and the “Get in touch” form on this portfolio.</p>
+          <p className="text-sm text-muted">Last updated: 24 December 2026</p>
         </header>
 
         <Section title="Please don’t share confidential information">
@@ -102,7 +103,7 @@ export default function ChatPrivacyPage() {
 
         <Section title="Keeping and deleting your information">
           <p>
-            There is no automatic deletion schedule. To ask for your chat or contact details to be deleted, email{" "}
+            There is no automatic deletion schedule. To ask what is stored about you, or to have it corrected or deleted, email{" "}
             <a href={`mailto:${profile.email}`} className="break-all font-bold underline">
               {profile.email}
             </a>
