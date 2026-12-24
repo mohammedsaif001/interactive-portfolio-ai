@@ -493,14 +493,14 @@ None of these may start with `NEXT_PUBLIC_`.
 
 **Files:** create `src/components/chat/LeadCard.tsx`, `src/components/chat/LeadForm.tsx`, `src/app/chat-privacy/page.tsx`; modify the widget and `src/constants/chat.ts`.
 
-- [ ] Card after the third successful answer, using the wording in the design. Not a popup, and the chat is never blocked.
-- [ ] After "Not now", keep it hidden for that visit.
-- [ ] "Get in touch" is always available, including when AI is unavailable.
-- [ ] Required: name and email. Optional: phone, company, role, message. Add the hidden `website` field without letting autofill or screen readers use it.
-- [ ] Consent text beside Send. Show success only after the server confirms it. Keep entries after an error.
-- [ ] Visible notice, exactly: "If you share your details, Mohammed will use them to connect with you about opportunities." Don't mention Google there. Add a "Privacy" link.
-- [ ] Privacy page covers: saved chats, processing by Google's AI (including possible use to improve products and human review on the free service), search through Pinecone, storage in Neon, link tags, approximate location, visitor hashes for limits, Vercel Analytics, form details, Resend alerts, asking for deletion, and not sharing confidential information. Promise no retention period.
-- [ ] Ask the user to approve the privacy text.
+- [x] Card after the third successful answer, using the wording in the design. Not a popup, and the chat is never blocked.
+- [x] After "Not now", keep it hidden for that visit.
+- [x] "Get in touch" is always available, including when AI is unavailable.
+- [x] Required: name and email. Optional: phone, company, role, message. Add the hidden `website` field without letting autofill or screen readers use it.
+- [x] Consent text beside Send. Show success only after the server confirms it. Keep entries after an error.
+- [x] Visible notice, exactly: "If you share your details, Mohammed will use them to connect with you about opportunities." Don't mention Google there. Add a "Privacy" link.
+- [x] Privacy page covers: saved chats, processing by Google's AI (including possible use to improve products and human review on the free service), search through Pinecone, storage in Neon, link tags, approximate location, visitor hashes for limits, Vercel Analytics, form details, Resend alerts, asking for deletion, and not sharing confidential information. Promise no retention period.
+- [x] Ask the user to approve the privacy text.
 
 **Done when:** the form works on desktop and phone with labelled, keyboard-usable fields, and the text is approved. **Second milestone.**
 
