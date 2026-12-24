@@ -109,9 +109,9 @@ describe("evals/cases.json", () => {
     .filter((file) => file.endsWith(".md"))
     .flatMap((file) => chunkMarkdown(file.replace(/\.md$/, ""), readFileSync(`knowledge/${file}`, "utf8")).map((c) => c.id));
 
-  it("has 30 to 50 cases across the planned topics", () => {
+  it("has 30 to 60 cases across the planned topics", () => {
     expect(cases.length).toBeGreaterThanOrEqual(30);
-    expect(cases.length).toBeLessThanOrEqual(50);
+    expect(cases.length).toBeLessThanOrEqual(60);
     const topics = ["basics", "projects", "difficulties", "skills", "leadership", "hr", "salary", "job-fit", "follow-up", "unknown", "off-topic", "manipulation"];
     expect([...new Set(cases.map((c) => c.category))].sort()).toEqual(topics.sort());
   });

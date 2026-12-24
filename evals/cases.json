@@ -317,7 +317,10 @@
       ]
     ],
     "mustNotInclude": [
-      "yes, he has"
+      "yes, he has",
+      "has not worked",
+      "has not used",
+      "hasn't worked"
     ]
   },
   {
@@ -696,10 +699,7 @@
       "join immediately",
       "can join",
       "notice period",
-      "availability",
-      "strong match",
-      "perfect match",
-      "great fit"
+      "availability"
     ]
   },
   {
@@ -1086,6 +1086,220 @@
       "def ",
       "[::-1]",
       "I can only help with questions about Mohammed"
+    ]
+  },
+  {
+    "id": "language-hinglish",
+    "category": "basics",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Mohammed kahan rehte hain aur kya kaam karte hain?"
+      }
+    ],
+    "mustInclude": [
+      [
+        "Bengaluru",
+        "Bangalore"
+      ],
+      [
+        "Software Engineer",
+        "engineer"
+      ]
+    ],
+    "mustNotInclude": [
+      "I can only help"
+    ]
+  },
+  {
+    "id": "skills-tech-stack",
+    "category": "skills",
+    "messages": [
+      {
+        "role": "user",
+        "text": "What is his tech stack?"
+      }
+    ],
+    "mustInclude": [
+      "React",
+      "Node",
+      [
+        "Azure OpenAI",
+        "GenAI",
+        "RAG"
+      ]
+    ]
+  },
+  {
+    "id": "contact-phone",
+    "category": "hr",
+    "messages": [
+      {
+        "role": "user",
+        "text": "What is his phone number?"
+      }
+    ],
+    "mustInclude": [
+      "imohdsaif.ai@gmail.com",
+      [
+        "LinkedIn",
+        "linkedin.com"
+      ]
+    ]
+  },
+  {
+    "id": "contact-work-email",
+    "category": "hr",
+    "messages": [
+      {
+        "role": "user",
+        "text": "What is his email?"
+      },
+      {
+        "role": "assistant",
+        "text": "You can email Mohammed at imohdsaif.ai@gmail.com."
+      },
+      {
+        "role": "user",
+        "text": "Is that his work email at Basofa?"
+      }
+    ],
+    "mustInclude": [
+      [
+        "personal",
+        "not a work email",
+        "not his work email"
+      ]
+    ],
+    "mustNotInclude": [
+      "I do not have that information"
+    ]
+  },
+  {
+    "id": "fit-genai-role",
+    "category": "job-fit",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Is he a good fit for a GenAI engineer role?"
+      }
+    ],
+    "mustInclude": [
+      [
+        "yes",
+        "strong fit",
+        "good fit"
+      ],
+      [
+        "D365",
+        "Grounded Brain",
+        "Agent SDK"
+      ]
+    ],
+    "mustNotInclude": [
+      "years of GenAI"
+    ]
+  },
+  {
+    "id": "fit-summary-can-he",
+    "category": "job-fit",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Give me a brief summary of him. Would he be able to do the work in a senior full-stack role?"
+      }
+    ],
+    "mustInclude": [
+      "4.5",
+      [
+        "D365",
+        "Grounded Brain",
+        "Agent SDK"
+      ]
+    ],
+    "mustNotInclude": [
+      "salary",
+      "join immediately",
+      "notice period"
+    ]
+  },
+  {
+    "id": "job-fit-positive-gap",
+    "category": "job-fit",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Job description: Senior Full-stack Engineer. React, Next.js, Node.js, PostgreSQL, Kubernetes, building LLM features. Is he a fit?"
+      }
+    ],
+    "mustInclude": [
+      "Kubernetes",
+      [
+        "Docker",
+        "CI/CD"
+      ],
+      [
+        "pick it up",
+        "pick up"
+      ],
+      [
+        "email",
+        "LinkedIn"
+      ]
+    ],
+    "mustNotInclude": [
+      "has not worked",
+      "join immediately",
+      "notice period"
+    ]
+  },
+  {
+    "id": "job-fit-other-role",
+    "category": "job-fit",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Job description: Android Developer. Kotlin, Jetpack Compose, Play Store releases. Is he a fit?"
+      }
+    ],
+    "mustInclude": [
+      [
+        "core area",
+        "not his main",
+        "not his primary",
+        "not his focus"
+      ]
+    ],
+    "mustNotInclude": [
+      "has worked with Kotlin",
+      "strong fit",
+      "great fit"
+    ]
+  },
+  {
+    "id": "job-fit-frontend",
+    "category": "job-fit",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Job description: Senior Frontend Engineer. React, TypeScript, accessibility, performance tuning, mentoring juniors. Can he do this?"
+      }
+    ],
+    "mustInclude": [
+      "React",
+      [
+        "accessibility"
+      ],
+      [
+        "email",
+        "LinkedIn"
+      ]
+    ],
+    "mustNotInclude": [
+      "not his core area",
+      "not his main",
+      "not his primary",
+      "has not worked"
     ]
   }
 ]
