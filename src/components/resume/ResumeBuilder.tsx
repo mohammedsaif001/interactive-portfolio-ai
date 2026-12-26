@@ -7,6 +7,8 @@ import { defaultStyle, fonts, layouts, themes, type ResumeStyle } from "@/lib/re
 import { ResumePreview } from "./ResumePreview";
 
 type State = { data: ResumeData; style: ResumeStyle };
+// Content editing is a local authoring tool: it exists under `next dev` and never on the hosted site.
+const canEdit = process.env.NODE_ENV === "development";
 // The key includes a hash of the default content, so when resume.ts changes, old saved edits
 // stop overriding it instead of silently showing stale text.
 const hash = (str: string) => Array.from(str).reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7).toString(36);
@@ -69,7 +71,9 @@ export function ResumeBuilder() {
       return defaults;
     }
   }, [snap]);
-  const { data, style } = state;
+  const { style } = state;
+  // The hosted site ignores content saved in the browser, so it always shows resume.ts.
+  const data = canEdit ? state.data : resumeDefaults;
 
   const sheet = useRef<HTMLDivElement>(null);
   const [tooLong, setTooLong] = useState(false);
@@ -140,37 +144,39 @@ export function ResumeBuilder() {
           <Choice label="Font" value={style.font} options={fonts} onChange={(font) => setStyle({ font })} />
           <Choice label="Layout" value={style.layout} options={layouts} onChange={(layout) => setStyle({ layout })} />
 
-          <div className="flex flex-col gap-3 rounded-xl border-2 border-dashed border-ink/40 p-3">
-            <button onClick={() => setEditing((e) => !e)} className={`flex items-center justify-center gap-2 rounded-lg border-2 border-ink px-3 py-2 text-sm font-bold ${editing ? "bg-sun" : "bg-white"}`}>
-              <Pencil size={15} aria-hidden /> {editing ? "Done editing" : "Edit content"}
-            </button>
-            <p className="text-xs opacity-70">Edits stay in this browser only. Nobody else sees them and the site is not changed.</p>
-            {editing && (
-              <>
-                <p className="text-xs font-semibold">Click any text on the page to change it. Hover a bullet to move or remove it.</p>
-          <div>
-                  <div className="mb-1.5 text-xs font-bold uppercase tracking-wide opacity-60">Skills (comma separated)</div>
-                  <div className="flex flex-col gap-2">
-                    {data.skills.map((s, i) => (
-                      <label key={s.label} className="text-sm font-bold">
-                        {s.label}
-                        <input
-                          key={s.items.join(",")}
-                          defaultValue={s.items.join(", ")}
-                          onBlur={(e) => edit((d) => void (d.skills[i].items = e.target.value.split(",").map((x) => x.trim()).filter(Boolean)))}
-                          className="mt-0.5 w-full rounded-md border border-ink/40 px-2 py-1 text-sm font-normal"
-                        />
-                      </label>
-                    ))}
+          {canEdit && (
+            <div className="flex flex-col gap-3 rounded-xl border-2 border-dashed border-ink/40 p-3">
+              <button onClick={() => setEditing((e) => !e)} className={`flex items-center justify-center gap-2 rounded-lg border-2 border-ink px-3 py-2 text-sm font-bold ${editing ? "bg-sun" : "bg-white"}`}>
+                <Pencil size={15} aria-hidden /> {editing ? "Done editing" : "Edit content"}
+              </button>
+              <p className="text-xs opacity-70">Edits stay in this browser only. Nobody else sees them and the site is not changed.</p>
+              {editing && (
+                <>
+                  <p className="text-xs font-semibold">Click any text on the page to change it. Hover a bullet to move or remove it.</p>
+            <div>
+                    <div className="mb-1.5 text-xs font-bold uppercase tracking-wide opacity-60">Skills (comma separated)</div>
+                    <div className="flex flex-col gap-2">
+                      {data.skills.map((s, i) => (
+                        <label key={s.label} className="text-sm font-bold">
+                          {s.label}
+                          <input
+                            key={s.items.join(",")}
+                            defaultValue={s.items.join(", ")}
+                            onBlur={(e) => edit((d) => void (d.skills[i].items = e.target.value.split(",").map((x) => x.trim()).filter(Boolean)))}
+                            className="mt-0.5 w-full rounded-md border border-ink/40 px-2 py-1 text-sm font-normal"
+                          />
+                        </label>
+                      ))}
+                    </div>
                   </div>
-                </div>
 
-                <button onClick={() => confirm("Discard all your edits and reset to the default resume?") && write(null)} className="flex items-center justify-center gap-2 text-sm font-semibold opacity-70 hover:opacity-100">
-                  <RotateCcw size={14} aria-hidden /> Reset to default
-                </button>
-              </>
-            )}
-          </div>
+                  <button onClick={() => confirm("Discard all your edits and reset to the default resume?") && write(null)} className="flex items-center justify-center gap-2 text-sm font-semibold opacity-70 hover:opacity-100">
+                    <RotateCcw size={14} aria-hidden /> Reset to default
+                  </button>
+                </>
+              )}
+            </div>
+          )}
 
           {tooLong && <p className="rounded-lg bg-amber-100 p-2 text-sm font-semibold text-amber-900">Content runs past one page. Trim a bullet, shorten the skills, or pick the Compact layout.</p>}
 
